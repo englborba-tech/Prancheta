@@ -1,0 +1,453 @@
+{
+ "_leia": "Arquivo mantido pelo Claude. O app importa itens novos e os que tiverem 'rev' maior; nunca altera o 'feito'. Para remover, use excluida:true e aumente o rev.",
+ "predios": [
+  {
+   "id": "bali",
+   "rev": 1,
+   "nome": "Bali Residence",
+   "construtora": "Salles & Amaral",
+   "cidade": "Ipatinga/MG",
+   "andares": 7,
+   "porAndar": 5
+  }
+ ],
+ "aptos": [
+  {
+   "id": "bali-101",
+   "rev": 1,
+   "predio": "bali",
+   "num": "101",
+   "andar": 1,
+   "tipo": "2 quartos",
+   "proprietario": "Juliana Linhares Pinto",
+   "data": "03/11/2026",
+   "vistoriado": true,
+   "obs": "QDC – 220V: máquina de lavar, filtro e geladeira. Tudo de 20A, dupla 110/220",
+   "obsProf": "eletrica"
+  },
+  {
+   "id": "bali-301",
+   "rev": 1,
+   "predio": "bali",
+   "num": "301",
+   "andar": 3,
+   "tipo": "2 quartos",
+   "proprietario": "Simone",
+   "data": "29/10/2026",
+   "vistoriado": true
+  },
+  {
+   "id": "bali-305",
+   "rev": 1,
+   "predio": "bali",
+   "num": "305",
+   "andar": 3,
+   "tipo": "2 quartos",
+   "proprietario": "Marcela",
+   "data": "30/10/2026",
+   "vistoriado": true,
+   "senha": "1805#"
+  },
+  {
+   "id": "bali-402",
+   "rev": 1,
+   "predio": "bali",
+   "num": "402",
+   "andar": 4,
+   "tipo": "1 quarto",
+   "proprietario": "Rubens Pereira Medina (assinatura)",
+   "data": "",
+   "vistoriado": true
+  },
+  {
+   "id": "bali-405",
+   "rev": 1,
+   "predio": "bali",
+   "num": "405",
+   "andar": 4,
+   "tipo": "2 quartos",
+   "proprietario": "Carina Letícia",
+   "data": "29/10/2026",
+   "vistoriado": true
+  },
+  {
+   "id": "bali-503",
+   "rev": 1,
+   "predio": "bali",
+   "num": "503",
+   "andar": 5,
+   "tipo": "1 quarto",
+   "proprietario": "Dante",
+   "data": "29/10/2026",
+   "vistoriado": true
+  },
+  {
+   "id": "bali-601",
+   "rev": 1,
+   "predio": "bali",
+   "num": "601",
+   "andar": 6,
+   "tipo": "2 quartos",
+   "proprietario": "Rubens Pereira Medina (assinatura)",
+   "data": "",
+   "vistoriado": true,
+   "obs": "Folha tem \"Senha\" escrito, sem número"
+  },
+  {
+   "id": "bali-701",
+   "rev": 1,
+   "predio": "bali",
+   "num": "701",
+   "andar": 7,
+   "tipo": "1 quarto",
+   "proprietario": "Vinícius",
+   "data": "09/11/2026",
+   "vistoriado": true
+  },
+  {
+   "id": "bali-702",
+   "rev": 1,
+   "predio": "bali",
+   "num": "702",
+   "andar": 7,
+   "tipo": "2 quartos",
+   "proprietario": "… de Carvalho Santos",
+   "data": "29/10/2026",
+   "vistoriado": true,
+   "obs": "Checklist sem marcações"
+  },
+  {
+   "id": "bali-705",
+   "rev": 1,
+   "predio": "bali",
+   "num": "705",
+   "andar": 7,
+   "tipo": "2 quartos",
+   "proprietario": "Breno e Thaís",
+   "data": "29/10/2026",
+   "vistoriado": true
+  }
+ ],
+ "pendencias": [
+  {
+   "id": "bali-101-1",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "101",
+   "ordem": 1,
+   "prof": "eletrica",
+   "local": "QDC",
+   "servico": "Identificar os disjuntores no QDC"
+  },
+  {
+   "id": "bali-101-2",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "101",
+   "ordem": 2,
+   "prof": "portas",
+   "local": "Entrada",
+   "servico": "Fechadura da porta de entrada"
+  },
+  {
+   "id": "bali-101-3",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "101",
+   "ordem": 3,
+   "prof": "portas",
+   "local": "Quarto",
+   "servico": "Regular a porta"
+  },
+  {
+   "id": "bali-101-4",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "101",
+   "ordem": 4,
+   "prof": "portas",
+   "local": "Banheiro",
+   "servico": "Regular a porta"
+  },
+  {
+   "id": "bali-101-5",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "101",
+   "ordem": 5,
+   "prof": "pintura",
+   "local": "Geral",
+   "servico": "Refazer a pintura do nº 101"
+  },
+  {
+   "id": "bali-101-6",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "101",
+   "ordem": 6,
+   "prof": "limpeza",
+   "local": "Cozinha",
+   "servico": "Limpar a bancada de granito"
+  },
+  {
+   "id": "bali-301-1",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "301",
+   "ordem": 1,
+   "prof": "pedreiro",
+   "local": "Cozinha",
+   "servico": "Conferir o porcelanato trincado"
+  },
+  {
+   "id": "bali-301-2",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "301",
+   "ordem": 2,
+   "prof": "hidraulica",
+   "local": "Cozinha",
+   "servico": "Base da torneira vazando"
+  },
+  {
+   "id": "bali-301-3",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "301",
+   "ordem": 3,
+   "prof": "limpeza",
+   "local": "Banheiro social",
+   "servico": "Retirar a sobra de laca da porta"
+  },
+  {
+   "id": "bali-301-4",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "301",
+   "ordem": 4,
+   "prof": "hidraulica",
+   "local": "Banheiro",
+   "servico": "Colocar a tampa do vaso"
+  },
+  {
+   "id": "bali-305-1",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "305",
+   "ordem": 1,
+   "prof": "esquadrias",
+   "local": "Suíte",
+   "servico": "Regular a tranca da janela"
+  },
+  {
+   "id": "bali-305-2",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "305",
+   "ordem": 2,
+   "prof": "portas",
+   "local": "Suíte",
+   "servico": "Regular a porta do banheiro (fechando sozinha)"
+  },
+  {
+   "id": "bali-405-1",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "405",
+   "ordem": 1,
+   "prof": "pintura",
+   "local": "Sala",
+   "servico": "Retoque de pintura"
+  },
+  {
+   "id": "bali-405-2",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "405",
+   "ordem": 2,
+   "prof": "portas",
+   "local": "Suíte",
+   "servico": "Porta quebrada"
+  },
+  {
+   "id": "bali-405-3",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "405",
+   "ordem": 3,
+   "prof": "pintura",
+   "local": "Quarto",
+   "servico": "Retoque de pintura"
+  },
+  {
+   "id": "bali-405-4",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "405",
+   "ordem": 4,
+   "prof": "eletrica",
+   "local": "Corredor",
+   "servico": "Retirar a fita do plafon"
+  },
+  {
+   "id": "bali-405-5",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "405",
+   "ordem": 5,
+   "prof": "hidraulica",
+   "local": "Banheiros",
+   "servico": "Colocar as tampas dos vasos sanitários"
+  },
+  {
+   "id": "bali-503-1",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "503",
+   "ordem": 1,
+   "prof": "esquadrias",
+   "local": "Cozinha/área de serviço",
+   "servico": "Trocar a porta"
+  },
+  {
+   "id": "bali-503-2",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "503",
+   "ordem": 2,
+   "prof": "eletrica",
+   "local": "Cozinha",
+   "servico": "Trocar o interfone de lugar"
+  },
+  {
+   "id": "bali-601-1",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "601",
+   "ordem": 1,
+   "prof": "pedreiro",
+   "local": "Cozinha",
+   "servico": "Rejunte do granito"
+  },
+  {
+   "id": "bali-601-2",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "601",
+   "ordem": 2,
+   "prof": "pintura",
+   "local": "Sala",
+   "servico": "Tampar o local do ar-condicionado"
+  },
+  {
+   "id": "bali-601-3",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "601",
+   "ordem": 3,
+   "prof": "hidraulica",
+   "local": "Suíte",
+   "servico": "Vaso com passagem de água"
+  },
+  {
+   "id": "bali-701-1",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "701",
+   "ordem": 1,
+   "prof": "esquadrias",
+   "local": "Cozinha",
+   "servico": "Regular a tranca da esquadria"
+  },
+  {
+   "id": "bali-701-2",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "701",
+   "ordem": 2,
+   "prof": "hidraulica",
+   "local": "Cozinha",
+   "servico": "Trocar o sifão"
+  },
+  {
+   "id": "bali-701-3",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "701",
+   "ordem": 3,
+   "prof": "pintura",
+   "local": "Cozinha",
+   "servico": "Retoque na parede da geladeira"
+  },
+  {
+   "id": "bali-701-4",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "701",
+   "ordem": 4,
+   "prof": "pintura",
+   "local": "Sala",
+   "servico": "Retoque geral"
+  },
+  {
+   "id": "bali-701-5",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "701",
+   "ordem": 5,
+   "prof": "pintura",
+   "local": "Quarto",
+   "servico": "Retoque de pintura"
+  },
+  {
+   "id": "bali-705-1",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "705",
+   "ordem": 1,
+   "prof": "esquadrias",
+   "local": "Cozinha",
+   "servico": "Regular a janela"
+  },
+  {
+   "id": "bali-705-2",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "705",
+   "ordem": 2,
+   "prof": "pintura",
+   "local": "Suíte",
+   "servico": "Trinca na pintura"
+  },
+  {
+   "id": "bali-705-3",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "705",
+   "ordem": 3,
+   "prof": "portas",
+   "local": "Suíte",
+   "servico": "Porta não tranca"
+  },
+  {
+   "id": "bali-705-4",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "705",
+   "ordem": 4,
+   "prof": "portas",
+   "local": "Banheiro social",
+   "servico": "Regular a porta (não fecha fácil)"
+  },
+  {
+   "id": "bali-705-5",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "705",
+   "ordem": 5,
+   "prof": "limpeza",
+   "local": "Geral",
+   "servico": "Tirar teias de aranha"
+  }
+ ]
+}

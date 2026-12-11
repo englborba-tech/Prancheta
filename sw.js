@@ -1,4 +1,4 @@
-const CACHE="prancheta-v1";
+const CACHE="prancheta-v2";
 const FB="https://www.gstatic.com/firebasejs/10.12.2/";
 const ARQ=["./","index.html","manifest.json","icon-192.png","icon-512.png",
   FB+"firebase-app-compat.js",FB+"firebase-auth-compat.js",FB+"firebase-firestore-compat.js"];

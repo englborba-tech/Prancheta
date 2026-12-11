@@ -26,6 +26,29 @@
    "obsProf": "eletrica"
   },
   {
+   "id": "bali-203",
+   "rev": 1,
+   "predio": "bali",
+   "num": "203",
+   "andar": 2,
+   "tipo": "1 quarto",
+   "proprietario": "Dilma",
+   "data": "25/11/2026",
+   "vistoriado": true
+  },
+  {
+   "id": "bali-204",
+   "rev": 1,
+   "predio": "bali",
+   "num": "204",
+   "andar": 2,
+   "tipo": "1 quarto",
+   "proprietario": "Aiken",
+   "data": "01/12/2026",
+   "vistoriado": true,
+   "senha": "1976#"
+  },
+  {
    "id": "bali-301",
    "rev": 1,
    "predio": "bali",
@@ -57,6 +80,17 @@
    "tipo": "1 quarto",
    "proprietario": "Rubens Pereira Medina (assinatura)",
    "data": "",
+   "vistoriado": true
+  },
+  {
+   "id": "bali-403",
+   "rev": 1,
+   "predio": "bali",
+   "num": "403",
+   "andar": 4,
+   "tipo": "1 quarto",
+   "proprietario": "Alanderton Teixeira Cordelli (assinatura)",
+   "data": "27/11/2026",
    "vistoriado": true
   },
   {
@@ -92,6 +126,17 @@
    "data": "",
    "vistoriado": true,
    "obs": "Folha tem \"Senha\" escrito, sem número"
+  },
+  {
+   "id": "bali-604",
+   "rev": 1,
+   "predio": "bali",
+   "num": "604",
+   "andar": 6,
+   "tipo": "1 quarto",
+   "proprietario": "Wander",
+   "data": "",
+   "vistoriado": true
   },
   {
    "id": "bali-701",
@@ -448,6 +493,76 @@
    "prof": "limpeza",
    "local": "Geral",
    "servico": "Tirar teias de aranha"
+  },
+  {
+   "id": "bali-204-1",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "204",
+   "ordem": 1,
+   "prof": "pintura",
+   "local": "Cozinha",
+   "servico": "Pintar o teto"
+  },
+  {
+   "id": "bali-204-2",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "204",
+   "ordem": 2,
+   "prof": "hidraulica",
+   "local": "Cozinha",
+   "servico": "Cuba vazando na borda"
+  },
+  {
+   "id": "bali-204-3",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "204",
+   "ordem": 3,
+   "prof": "pintura",
+   "local": "Sala",
+   "servico": "Retoque no teto/parede"
+  },
+  {
+   "id": "bali-204-4",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "204",
+   "ordem": 4,
+   "prof": "pintura",
+   "local": "Quarto",
+   "servico": "Retoque no teto/parede"
+  },
+  {
+   "id": "bali-204-5",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "204",
+   "ordem": 5,
+   "prof": "limpeza",
+   "local": "Geral",
+   "servico": "Limpeza geral"
+  },
+  {
+   "id": "bali-403-1",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "403",
+   "ordem": 1,
+   "prof": "hidraulica",
+   "local": "Banheiro social",
+   "servico": "Registro vazando"
+  },
+  {
+   "id": "bali-604-1",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "604",
+   "ordem": 1,
+   "prof": "limpeza",
+   "local": "Geral",
+   "servico": "Limpeza geral"
   }
  ]
 }

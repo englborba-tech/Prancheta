@@ -264,7 +264,12 @@ function openApto(n){
   let h=`<h2>Apto ${esc(n)}</h2>`;
   if(!a||!a.vistoriado)h+=`<div class="empty">Vistoria ainda não feita.</div>`;
   else h+=`<dl class="meta"><dt>Proprietário</dt><dd>${esc(a.proprietario||"—")}</dd><dt>Vistoria</dt><dd>${esc(a.data||"—")}</dd><dt>Tipo</dt><dd>${esc(a.tipo||"—")}</dd>${a.senha?`<dt>Senha</dt><dd><span class="pw">${esc(a.senha)}</span></dd>`:""}${a.obs?`<dt>Obs.</dt><dd>${esc(a.obs)}</dd>`:""}</dl>`+(ps.length?ps.map(p=>noteHTML({...p,local:(PN[p.prof]||"")+(p.local?" · "+p.local:"")})).join(""):`<div class="empty">Entregue sem pendências.</div>`);
-  openSheet(h+`<div class="row"><button class="btn ghost" data-close>Fechar</button>${S.ro?"":`<button class="btn alt" data-addap="${esc(n)}">+ Pendência</button>`}</div>`,{t:"apto",n});
+  openSheet(h+`<div class="row"><button class="btn ghost" data-close>Fechar</button>${S.ro||!a?"":`<button class="btn ghost" data-senha="${esc(n)}">Senha</button>`}${S.ro?"":`<button class="btn alt" data-addap="${esc(n)}">+ Pendência</button>`}</div>`,{t:"apto",n});
+}
+function openSenha(n){const a=S.aptos[n];if(!a)return;
+  openSheet(`<h2>Senha · Apto ${esc(n)}</h2><form id="fs"><label class="fld">Senha da porta<input id="f-senha" value="${esc(a.senha||"")}" placeholder="Ex.: 1805#"></label><div class="row"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn alt">Salvar</button></div></form>`,{t:"senha"});
+  $("fs").onsubmit=async e=>{e.preventDefault();if(!S.db)return;
+    try{await S.db.collection(C.apto).doc(a.id).update({senha:$("f-senha").value.trim()});toast("Senha salva");closeSheet();setTimeout(()=>openApto(n),50)}catch(err){toast("Não salvou, tente de novo")}};
 }
 
 /* eventos */
@@ -279,6 +284,7 @@ document.addEventListener("click",async e=>{
   const cp=t.closest("[data-copy]");if(cp){const s=waText(cp.dataset.copy);if(!s){toast("Nada pendente");return}try{await navigator.clipboard.writeText(s);toast("Copiado — cole no WhatsApp")}catch(err){openSheet(`<h2>Copiar</h2><label class="fld">Selecione e copie<textarea rows="12" readonly>${esc(s)}</textarea></label><div class="row"><button class="btn ghost" data-close>Fechar</button></div>`,{t:"txt"})}return}
   const im=t.closest("[data-img]");if(im){openImg(im.dataset.img);return}
   const ed=t.closest("[data-edit]");if(ed){if(S.ro)return;const p=S.pend.find(x=>x.id===ed.dataset.edit);if(p)openForm(p);return}
+  const sn=t.closest("[data-senha]");if(sn){const n=sn.dataset.senha;closeSheet();setTimeout(()=>openSenha(n),50);return}
   const aa=t.closest("[data-addap]");if(aa){const n=aa.dataset.addap;closeSheet();setTimeout(()=>openForm(null,n),50);return}
   const ap=t.closest(".ap");if(ap){openApto(ap.dataset.n);return}
   if(t.closest("[data-close]")||t.id==="sheet")closeSheet();

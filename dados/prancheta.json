@@ -38,7 +38,7 @@
   },
   {
    "id": "bali-204",
-   "rev": 1,
+   "rev": 2,
    "predio": "bali",
    "num": "204",
    "andar": 2,
@@ -46,7 +46,8 @@
    "proprietario": "Aiken",
    "data": "01/12/2026",
    "vistoriado": true,
-   "senha": "1976#"
+   "senha": "1976#",
+   "excluida": true
   },
   {
    "id": "bali-301",
@@ -160,6 +161,18 @@
    "data": "29/10/2026",
    "vistoriado": true,
    "obs": "Checklist sem marcações"
+  },
+  {
+   "id": "bali-704",
+   "rev": 1,
+   "predio": "bali",
+   "num": "704",
+   "andar": 7,
+   "tipo": "1 quarto",
+   "proprietario": "Aiken",
+   "data": "01/12/2026",
+   "vistoriado": true,
+   "senha": "1976#"
   },
   {
    "id": "bali-705",
@@ -496,53 +509,58 @@
   },
   {
    "id": "bali-204-1",
-   "rev": 1,
+   "rev": 2,
    "predio": "bali",
    "apto": "204",
    "ordem": 1,
    "prof": "pintura",
    "local": "Cozinha",
-   "servico": "Pintar o teto"
+   "servico": "Pintar o teto",
+   "excluida": true
   },
   {
    "id": "bali-204-2",
-   "rev": 1,
+   "rev": 2,
    "predio": "bali",
    "apto": "204",
    "ordem": 2,
    "prof": "hidraulica",
    "local": "Cozinha",
-   "servico": "Cuba vazando na borda"
+   "servico": "Cuba vazando na borda",
+   "excluida": true
   },
   {
    "id": "bali-204-3",
-   "rev": 1,
+   "rev": 2,
    "predio": "bali",
    "apto": "204",
    "ordem": 3,
    "prof": "pintura",
    "local": "Sala",
-   "servico": "Retoque no teto/parede"
+   "servico": "Retoque no teto/parede",
+   "excluida": true
   },
   {
    "id": "bali-204-4",
-   "rev": 1,
+   "rev": 2,
    "predio": "bali",
    "apto": "204",
    "ordem": 4,
    "prof": "pintura",
    "local": "Quarto",
-   "servico": "Retoque no teto/parede"
+   "servico": "Retoque no teto/parede",
+   "excluida": true
   },
   {
    "id": "bali-204-5",
-   "rev": 1,
+   "rev": 2,
    "predio": "bali",
    "apto": "204",
    "ordem": 5,
    "prof": "limpeza",
    "local": "Geral",
-   "servico": "Limpeza geral"
+   "servico": "Limpeza geral",
+   "excluida": true
   },
   {
    "id": "bali-403-1",
@@ -560,6 +578,56 @@
    "predio": "bali",
    "apto": "604",
    "ordem": 1,
+   "prof": "limpeza",
+   "local": "Geral",
+   "servico": "Limpeza geral"
+  },
+  {
+   "id": "bali-704-1",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "704",
+   "ordem": 1,
+   "prof": "pintura",
+   "local": "Cozinha",
+   "servico": "Pintar o teto"
+  },
+  {
+   "id": "bali-704-2",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "704",
+   "ordem": 2,
+   "prof": "hidraulica",
+   "local": "Cozinha",
+   "servico": "Cuba vazando na borda"
+  },
+  {
+   "id": "bali-704-3",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "704",
+   "ordem": 3,
+   "prof": "pintura",
+   "local": "Sala",
+   "servico": "Retoque no teto/parede"
+  },
+  {
+   "id": "bali-704-4",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "704",
+   "ordem": 4,
+   "prof": "pintura",
+   "local": "Quarto",
+   "servico": "Retoque no teto/parede"
+  },
+  {
+   "id": "bali-704-5",
+   "rev": 1,
+   "predio": "bali",
+   "apto": "704",
+   "ordem": 5,
    "prof": "limpeza",
    "local": "Geral",
    "servico": "Limpeza geral"

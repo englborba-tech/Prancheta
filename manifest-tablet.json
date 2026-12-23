@@ -3,7 +3,7 @@
  "short_name": "Vistorias",
  "description": "Pendências de entrega de obra",
  "start_url": "./tablet.html",
- "scope": "./",
+ "scope": "./tablet.html",
  "display": "standalone",
  "orientation": "any",
  "background_color": "#1b222c",

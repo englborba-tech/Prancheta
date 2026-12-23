@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b222c">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest-vistoria.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Vistoria Bali</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* App do funcionário: sem login, tudo guardado só neste aparelho. */
+:root{--bg:#e9ecef;--ink:#151b23;--mute:#566271;--hd:#1b222c;--line:#d0d6dd;--card:#f8f9fa;--org:#c94a05;--ok:#24507a;--okBg:#d3e2f0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;margin:0;line-height:1.1}
+header{flex:none;background:var(--hd);color:#f2f4f7;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:27px}header p{margin:2px 0 0;font-size:14px;color:#c0c9d4}
+header button{flex:none;border:0;background:#2c3643;color:#f2f4f7;min-height:46px;padding:0 16px;border-radius:8px;font-weight:600;margin-left:12px}
+#tabs{flex:none;display:flex;overflow-x:auto;background:#2c3643;padding:0 8px}
+#tabs button{flex:1 0 auto;border:0;background:none;color:#c0c9d4;min-height:52px;padding:4px 12px;font-weight:600;font-size:15px;border-bottom:4px solid transparent}
+#tabs small{display:block;font-weight:500;font-size:12px}
+#tabs [aria-current=true]{color:#fff;border-color:#ff7a2e}
+main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.in{max-width:820px;margin:0 auto;padding:16px}
+nav.pe{flex:none;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between}
+.btn{min-height:52px;padding:0 20px;border:0;border-radius:10px;background:var(--org);color:#fff;font-weight:600}
+.btn.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #aab4bf}
+.btn.w{width:100%}
+.tt{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.tt h2,h2{font-size:28px}
+.lk{border:0;background:none;text-decoration:underline;font-weight:600;min-height:44px;color:var(--ok)}
+.it{background:var(--card);border-radius:10px;margin-bottom:8px;padding:8px 8px 8px 14px}
+.it .l{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.it .nm{font-weight:500;padding-right:10px}
+.bs button{min-height:50px;border:0;border-radius:8px;background:transparent;box-shadow:inset 0 0 0 1.5px #aab4bf;font-weight:600;padding:0 16px;margin-left:6px}
+.bs .o[aria-pressed=true]{background:var(--ok);color:#fff;box-shadow:none}
+.bs .p[aria-pressed=true]{background:var(--org);color:#fff;box-shadow:none}
+.dt{display:grid;grid-template-columns:minmax(0,1fr) 170px;margin:10px 6px 6px 0}.dt>*+*{margin-left:8px!important}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:14px}.dt label{margin:0}
+input,select,textarea{display:block;width:100%;min-height:50px;margin-top:4px;padding:11px 12px;border:1.5px solid #aab4bf;border-radius:8px;background:#fff;font-size:16px;font-weight:400}
+.falta{border-color:#b3261e;box-shadow:0 0 0 2px #f3c9c5}
+.two{display:grid;grid-template-columns:1fr 1fr}.two>*:first-child{margin-right:12px}
+.tp{display:grid;grid-template-columns:1fr 1fr;margin:4px 0 14px}.tp button{min-height:56px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px #aab4bf;font-weight:600;border-radius:8px}.tp button+button{margin-left:8px}
+.tp [aria-pressed=true]{background:var(--ok);color:#fff;box-shadow:none}
+.lb{font-size:14px;font-weight:600}
+.cd{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;border:0;background:var(--card);border-radius:10px;min-height:66px;padding:10px 16px;margin-bottom:8px}
+.cd b{font:700 22px "Barlow Condensed",sans-serif;display:block}.cd span{font-size:14px;color:var(--mute)}.cd em{flex:none;font-style:normal;font-weight:600;font-size:14px;margin-left:12px;color:var(--org)}.cd em.f{color:var(--ok)}
+.sub{font-weight:700;margin:22px 0 8px}
+.av{background:#fff3b0;color:#2b2508;border-radius:8px;padding:12px 14px;margin:0 0 14px}
+.mu{color:var(--mute);margin:6px 0 16px}
+ul.pd{margin:0 0 18px;padding-left:20px}ul.pd li{margin-bottom:6px}
+.termo{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;margin-bottom:16px}.termo p{margin:0 0 10px}.termo p:last-child{margin:0}
+#sig{display:block;width:100%;background:#fff;border:1.5px solid #aab4bf;border-radius:8px;touch-action:none}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:10;background:var(--hd);color:#fff;padding:12px 20px;border-radius:10px;font-weight:500;max-width:90vw}
+:focus-visible{outline:3px solid #2f73b0;outline-offset:2px}
+@media(max-width:560px){.dt{grid-template-columns:1fr}.dt>*+*{margin:8px 0 0!important}.bs button{padding:0 11px}}
+</style>
+</head>
+<body>
+<header><div><h1 id="t1"></h1><p id="t2"></p></div><button id="ini" hidden>Início</button></header>
+<div id="tabs" hidden></div>
+<main id="m"></main>
+<nav class="pe" id="pe" hidden></nav>
+<div id="toast" role="status" hidden></div>
+<script src="jspdf.umd.min.js"></script>
+<script>
+(function(){
+const ESQ="Esquadrias",PRP="Piso e revestimentos das paredes",ACB="Acabamentos (registros, torneiras, monocomando, etc.)",AR="Ponto de ar-condicionado";
+const COZ=["Cozinha/área de serviço",["Granitos",ESQ,PRP,"Metais","Rejuntes","Pintura","Forro","Iluminação",ACB,"Pontos de máquina de lavar roupas","Tomadas","Ponto de interfone"]];
+const SALA=["Sala/copa",[ESQ,"Piso","Rejuntes","Pintura","Forro","Iluminação","Tomadas","Ponto de internet e tv a cabo",AR]];
+const SUI=["Suíte",["Granitos",ESQ,PRP,"Metais","Rejuntes","Pintura","Forro","Iluminação",ACB,"Tomadas","Portas",AR]];
+const QUA=["Quarto",[ESQ,"Piso","Rejuntes","Pintura","Forro","Iluminação","Tomadas","Porta",AR]];
+const BAN=["Banheiro social",["Granitos",ESQ,PRP,"Louças/torneiras","Rejuntes","Pintura","Forro","Iluminação",ACB,"Tomadas","Portas"]];
+const GER=["Corredores/geral",["QDC com disjuntores tagueados","Piso","Rejuntes","Pintura","Forro","Iluminação","Vaga de garagem","Tomadas"]];
+const MOD={"1 quarto":[COZ,SALA,QUA,BAN,GER],"2 quartos":[COZ,SALA,SUI,QUA,BAN,GER]};
+const PROFS=[["eletrica","Elétrica"],["hidraulica","Hidráulica"],["esquadrias","Esquadrias"],["portas","Portas"],["pintura","Pintura"],["pedreiro","Pedreiro"],["limpeza","Limpeza"]];
+const prof=n=>/^Esq/.test(n)?"esquadrias":/^Porta/.test(n)?"portas":/^(Pintura|Forro)/.test(n)?"pintura":/^(Metais|Acab|Louças|Pontos de máq)/.test(n)?"hidraulica":/^(Ilum|Tomadas|Ponto |QDC)/.test(n)?"eletrica":"pedreiro";
+const TERMO=d=>["Ao assinar esse termo o proprietário reconhece que recebeu todos os controles dos portões das garagens, cuja quantidade é equivalente ao quantitativo de vagas que o mesmo possui no empreendimento.","Afirma, também, o recebimento de todas as chaves internas do imóvel, assim como a senha da porta de entrada.","Desta forma, o (a) recebedor (a) das chaves DECLARA que passou a exercer a posse do imóvel, podendo dele usar, gozar/fruir e/ou dispor, conforme desejar.","DECLARA ainda que, recebeu o bem nas exatas condições aferidas, ratificadas e aceitas durante a vistoria do imóvel que realizou em "+d+"."];
+const $=id=>document.getElementById(id),esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const KEY="vistorias-bali-v1";let L=[],cur=null,tela="home",com=0,nova=null,tt;
+try{L=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const toast=t=>{$("toast").textContent=t;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,3000)};
+const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(L));return true}catch(e){toast("ATENÇÃO: não foi possível salvar neste aparelho");return false}};
+const br=d=>d?d.split("-").reverse().join("/"):"";
+const hoje=()=>{const d=new Date(),z=n=>("0"+n).slice(-2);return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())};
+const comodos=v=>MOD[v.tipo];
+const reg=(v,c,i)=>v.itens[c+"."+i]||{};
+const cont=(v,c)=>{let f=0,p=0;const n=comodos(v)[c][1].length;for(let i=0;i<n;i++){const r=reg(v,c,i);if(r.s)f++;if(r.s==="p")p++}return{f,p,n}};
+const tot=v=>comodos(v).reduce((a,_,c)=>{const x=cont(v,c);return{f:a.f+x.f,p:a.p+x.p,n:a.n+x.n}},{f:0,p:0,n:0});
+function pends(v){const o=[];comodos(v).forEach((cm,c)=>{cm[1].forEach((nm,i)=>{const r=reg(v,c,i);if(r.s==="p")o.push({c,i,local:cm[0],item:nm,txt:(r.t||"").trim(),prof:r.p||prof(nm)})});
+ (v.extras[c]||[]).forEach((r,k)=>o.push({c,k,local:cm[0],item:"",txt:(r.t||"").trim(),prof:r.p}))});return o}
+const sel=(a,v)=>`<select ${a} aria-label="Profissional">${PROFS.map(p=>`<option value="${p[0]}" ${p[0]===v?"selected":""}>${p[1]}</option>`).join("")}</select>`;
+
+function vai(t){tela=t;render();$("m").scrollTop=0}
+function render(){
+ const v=cur,M=$("m");$("ini").hidden=tela==="home";$("tabs").hidden=!(tela==="chk"||tela==="rev");$("pe").hidden=$("tabs").hidden;
+ $("t1").textContent=v&&tela!=="home"&&tela!=="nova"?"Apto "+v.apto:"Bali Residence";$("t2").textContent=tela==="home"?"Vistoria de entrega":tela==="nova"?"Nova vistoria":[v.tipo,v.prop].filter(Boolean).join(", ");
+ if(!$("tabs").hidden){
+  $("tabs").innerHTML=comodos(v).map((c,i)=>{const x=cont(v,i);return`<button data-c="${i}" aria-current="${tela==="chk"&&i===com}">${esc(c[0])}<small>${x.f} de ${x.n}</small></button>`}).join("")+`<button data-rev aria-current="${tela==="rev"}">Finalizar<small>assinatura</small></button>`;
+  const a=$("tabs").querySelector("[aria-current=true]");if(a)$("tabs").scrollLeft=a.offsetLeft-60;
+ }
+ if(tela==="home"){
+  const c=x=>{const k=tot(x),f=x.fim;return`<button class="cd" data-ab="${x.id}"><div><b>Apto ${esc(x.apto)}</b><span>${esc([x.prop,br(x.data)].filter(Boolean).join(", "))}</span></div><em class="${f?"f":""}">${f?(x.env?"PDF gerado":"Falta enviar o PDF"):k.f+" de "+k.n+" itens"}</em></button>`};
+  const a=L.filter(x=>!x.fim),f=L.filter(x=>x.fim);
+  M.innerHTML=`<div class="in"><button class="btn w" data-nova>Nova vistoria</button>${a.length?`<p class="sub">Em andamento</p>`+a.map(c).join(""):""}${f.length?`<p class="sub">Concluídas</p>`+f.map(c).join(""):""}${L.length?"":'<p class="mu" style="margin-top:20px">As vistorias feitas neste aparelho aparecem aqui.</p>'}</div>`;
+ }else if(tela==="nova"){
+  let op='<option value="">Escolha</option>';for(let f=1;f<=7;f++)for(let i=1;i<=5;i++){const n=""+(f*100+i);op+=`<option ${n===nova.apto?"selected":""}>${n}</option>`}
+  M.innerHTML=`<div class="in"><div class="two"><label>Apartamento<select id="n-ap">${op}</select></label><label>Data da vistoria<input type="date" id="n-dt" value="${nova.data}"></label></div><div class="lb">Tipo do apartamento</div><div class="tp">${Object.keys(MOD).map(t=>`<button data-tp="${t}" aria-pressed="${t===nova.tipo}">${t}</button>`).join("")}</div><label>Proprietário<input id="n-pr" value="${esc(nova.prop)}" autocomplete="off"></label><label>Responsável pela vistoria<input id="n-rs" value="${esc(nova.resp)}" autocomplete="off"></label><button class="btn w" data-comecar>Começar a vistoria</button></div>`;
+ }else if(tela==="chk"){
+  const cm=comodos(v)[com];
+  M.innerHTML=`<div class="in"><div class="tt"><h2>${esc(cm[0])}</h2><button class="lk" data-resto>Marcar o resto como OK</button></div>`+cm[1].map((nm,i)=>{const r=reg(v,com,i);
+   return`<div class="it"><div class="l"><div class="nm">${esc(nm)}</div><div class="bs"><button class="o" data-s="o" data-i="${i}" aria-pressed="${r.s==="o"}">OK</button><button class="p" data-s="p" data-i="${i}" aria-pressed="${r.s==="p"}">Pendência</button></div></div>${r.s==="p"?`<div class="dt"><input data-t="${i}" value="${esc(r.t)}" placeholder="O que precisa ser feito?" aria-label="Pendência em ${esc(nm)}">${sel(`data-p="${i}"`,r.p||prof(nm))}</div>`:""}</div>`}).join("")
+   +(v.extras[com]||[]).map((r,k)=>`<div class="it"><div class="l"><div class="nm">Outra pendência</div><button class="lk" data-xd="${k}">Remover</button></div><div class="dt"><input data-xt="${k}" value="${esc(r.t)}" placeholder="O que precisa ser feito?" aria-label="Outra pendência">${sel(`data-xp="${k}"`,r.p)}</div></div>`).join("")
+   +`<button class="btn g w" data-xa>Adicionar outra pendência neste cômodo</button></div>`;
+  $("pe").innerHTML=`<button class="btn g" data-c="${com-1}" ${com?"":"style='visibility:hidden'"}>Voltar</button>${com<comodos(v).length-1?`<button class="btn" data-c="${com+1}">Próximo cômodo</button>`:'<button class="btn" data-rev>Finalizar</button>'}`;
+ }else if(tela==="rev"){
+  const k=tot(v),ps=pends(v);
+  M.innerHTML=`<div class="in">${k.f<k.n?`<p class="av">Ainda há ${k.n-k.f} ite${k.n-k.f===1?"m":"ns"} sem marcação: ${esc(comodos(v).map((c,i)=>[c[0],cont(v,i)]).filter(x=>x[1].f<x[1].n).map(x=>x[0]+" ("+(x[1].n-x[1].f)+")").join(", "))}.</p>`:""}
+  <h2>Pendências (${ps.length})</h2>${ps.length?`<ul class="pd">${ps.map(p=>`<li><b>${esc(p.local)}</b>${p.item?", "+esc(p.item):""}: ${p.txt?esc(p.txt):'<b style="color:#b3261e">falta descrever</b>'}</li>`).join("")}</ul>`:'<p class="mu">Nenhuma pendência anotada.</p>'}
+  <label>Observações<textarea id="r-ob" rows="2">${esc(v.obs)}</textarea></label>
+  <div class="termo">${TERMO(br(v.data)).map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+  <div class="tt" style="margin:0"><span class="lb">Assinatura do proprietário</span><button class="lk" data-limpa>Limpar</button></div><canvas id="sig" aria-label="Área de assinatura"></canvas><p class="mu">Peça para o proprietário assinar com o dedo.</p></div>`;
+  $("pe").innerHTML=`<button class="btn g" data-c="${comodos(v).length-1}">Voltar</button><button class="btn" data-fim>Concluir vistoria</button>`;armaSig();
+ }else{
+  const ps=pends(v);
+  M.innerHTML=`<div class="in"><h2>Vistoria concluída</h2><p class="mu">${ps.length} pendência${ps.length===1?"":"s"}. ${v.sig.length?"Termo assinado pelo proprietário.":"Termo sem assinatura."}</p><button class="btn w" data-pdf>Enviar o PDF</button><p class="mu">Escolha o WhatsApp e mande para o Lucas como documento.</p><button class="btn g w" data-baixa>Salvar o PDF no tablet</button>${ps.length?`<p class="sub">Pendências anotadas</p><ul class="pd">${ps.map(p=>`<li><b>${esc(p.local)}</b>: ${esc(p.txt)}</li>`).join("")}</ul>`:""}</div>`;
+ }
+ if(tela==="chk"&&!v.fim&&!tot(v).f)$("m").querySelector(".in").insertAdjacentHTML("beforeend",'<button class="lk" data-exc>Excluir esta vistoria</button>');
+}
+/* assinatura em traços 0..1, altura = 0,3 da largura */
+const HS=.3;
+function pinta(){const c=$("sig");if(!c)return;const w=c.clientWidth,d=window.devicePixelRatio||1;c.style.height=w*HS+"px";c.width=w*d;c.height=w*HS*d;const x=c.getContext("2d");x.scale(d,d);x.lineWidth=2.4;x.lineCap=x.lineJoin="round";x.strokeStyle="#14233a";
+ cur.sig.forEach(s=>{x.beginPath();s.forEach((p,i)=>i?x.lineTo(p[0]*w,p[1]*w):x.moveTo(p[0]*w,p[1]*w));if(s.length===1)x.lineTo(s[0][0]*w+.1,s[0][1]*w);x.stroke()})}
+function armaSig(){const c=$("sig");let at=null;pinta();
+ const pt=e=>{const r=c.getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.width).toFixed(4)]};
+ c.onpointerdown=e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(x){}at=[pt(e)];cur.sig.push(at);pinta()};
+ c.onpointermove=e=>{if(at){at.push(pt(e));pinta()}};c.onpointerup=c.onpointercancel=()=>{if(at){at=null;salva()}}}
+window.addEventListener("resize",()=>{if(tela==="rev")pinta()});
+
+/* os dados vão também dentro do PDF (palavras-chave) para a Prancheta importar */
+function dados(v){const j=JSON.stringify({v:1,id:v.id,predio:"bali",apto:v.apto,tipo:v.tipo,prop:v.prop,resp:v.resp,data:br(v.data),obs:v.obs,pend:pends(v).map(p=>({prof:p.prof,local:p.local,servico:p.txt}))});
+ return"VIST1:"+btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"")}
+function pdf(v){
+ const d=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),X=18,W=174,B=280;let y=20;
+ d.setProperties({title:"Vistoria Bali Residence - Apto "+v.apto,keywords:dados(v)});
+ const pula=h=>{if(y+h>B){d.addPage();y=20}};
+ const tx=(t,o)=>{o=o||{};d.setFont("helvetica",o.b?"bold":"normal");d.setFontSize(o.s||11);const ls=d.splitTextToSize(t,o.w||W),h=(o.s||11)*.45;ls.forEach(l=>{pula(h);d.text(l,o.c?105:(o.x||X),y,o.c?{align:"center"}:{});y+=h});y+=o.g==null?1.5:o.g};
+ tx("TERMO DE ENTREGA E VISTORIA DE IMÓVEL",{b:1,s:14,c:1});tx("BALI RESIDENCE – "+(v.tipo==="1 quarto"?"01 quarto":"02 quartos"),{b:1,s:12,c:1,g:5});
+ [["Apartamento",v.apto],["Proprietário",v.prop||"________________________________"],["Responsável pela vistoria",v.resp],["Data da vistoria",br(v.data)]].forEach(r=>tx(r[0]+": "+r[1]));
+ y+=1;tx("Legenda: X = conferido sem pendência; P = com pendência; em branco = não marcado.",{s:9,g:3});
+ comodos(v).forEach((cm,c)=>{pula(18);y+=2;tx(cm[0],{b:1,s:12,g:2});
+  const ln=(m,t)=>{d.setFontSize(10.5);const ls=d.splitTextToSize(t,W-9);pula(ls.length*4.8+1);d.setLineWidth(.25);d.rect(X+1,y-3.2,3.8,3.8);if(m){d.setFont("helvetica","bold");d.setFontSize(9);d.text(m,X+2.9,y-.2,{align:"center"})}tx(t,{s:10.5,x:X+8,w:W-9,g:1})};
+  cm[1].forEach((nm,i)=>{const r=reg(v,c,i);ln(r.s==="o"?"X":r.s==="p"?"P":"",nm+(r.s==="p"?": "+(r.t||"").trim():""))});
+  (v.extras[c]||[]).forEach(r=>ln("P",r.t.trim()))});
+ const ps=pends(v);pula(16);y+=3;tx("Pendências ("+ps.length+")",{b:1,s:12,g:2});
+ if(!ps.length)tx("Nenhuma pendência anotada.");ps.forEach((p,i)=>tx((i+1)+". "+p.local+": "+p.txt,{g:1}));
+ if(v.obs){y+=2;tx("Observações: "+v.obs)}
+ y+=4;TERMO(br(v.data)).forEach(p=>tx(p,{g:2.5}));
+ pula(48);y+=3;tx("Ipatinga, "+br(v.data));
+ const sw=80,sx=105-sw/2,sy=y;d.setDrawColor(20,35,58);d.setLineWidth(.5);d.setLineCap("round");
+ v.sig.forEach(s=>{for(let i=1;i<s.length;i++)d.line(sx+s[i-1][0]*sw,sy+s[i-1][1]*sw,sx+s[i][0]*sw,sy+s[i][1]*sw)});
+ y=sy+sw*HS+2;d.setDrawColor(0);d.setLineWidth(.25);d.line(60,y,150,y);y+=5;tx(v.prop||"Assinatura",{c:1,g:0});tx("Assinatura do proprietário",{c:1,s:9});
+ const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont("helvetica","normal");d.setFontSize(8);d.text("Apto "+v.apto+" – página "+i+" de "+n,105,290,{align:"center"})}
+ return new File([d.output("blob")],"Vistoria Bali "+v.apto+" "+br(v.data).replace(/\//g,"-")+".pdf",{type:"application/pdf"})}
+function baixa(f){const a=document.createElement("a"),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast("PDF salvo nos downloads")}
+const enviado=()=>{cur.env=true;salva()};
+async function envia(so){let f;try{f=pdf(cur)}catch(e){toast("Não consegui gerar o PDF. Feche e abra o app.");return}
+ if(!so&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:f.name});enviado()}catch(e){if(e.name!=="AbortError"){baixa(f);enviado()}}}else{baixa(f);enviado()}}
+let arm=0;const confirma=(b,t)=>{if(arm===b)return true;arm=b;const o=b.textContent;b.textContent=t;setTimeout(()=>{if(arm===b)arm=0;b.textContent=o},5000);return false};
+
+document.addEventListener("click",e=>{
+ const q=s=>e.target.closest(s);let b;
+ if(q("#ini")){cur=null;vai("home")}
+ else if(q("[data-nova]")){let r="";try{r=localStorage.getItem("vistoria-resp")||""}catch(x){}nova={apto:"",tipo:"",data:hoje(),prop:"",resp:r};vai("nova")}
+ else if(b=q("[data-tp]")){nova.tipo=b.dataset.tp;document.querySelectorAll("[data-tp]").forEach(x=>x.setAttribute("aria-pressed",x===b))}
+ else if(b=q("[data-comecar]")){const n=nova;n.apto=$("n-ap").value;n.data=$("n-dt").value;n.prop=$("n-pr").value.trim();n.resp=$("n-rs").value.trim();
+  if(!n.apto||!n.tipo||!n.data||!n.resp){toast("Preencha apartamento, tipo, data e responsável");return}
+  if(L.some(x=>x.apto===n.apto)&&!confirma(b,"O "+n.apto+" já tem vistoria aqui. Começar outra?"))return;
+  try{localStorage.setItem("vistoria-resp",n.resp)}catch(x){}
+  cur=Object.assign({id:"v"+n.apto+"-"+Date.now().toString(36),itens:{},extras:{},obs:"",sig:[],fim:null},n);L.unshift(cur);salva();com=0;vai("chk");if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
+ else if(b=q("[data-ab]")){cur=L.find(x=>x.id===b.dataset.ab);com=0;vai(cur.fim?"ok":"chk")}
+ else if(b=q("[data-c]")){com=+b.dataset.c;vai("chk")}
+ else if(q("[data-rev]"))vai("rev");
+ else if(b=q("[data-s]")){const k=com+"."+b.dataset.i,r=cur.itens[k]||{};r.s=r.s===b.dataset.s?"":b.dataset.s;cur.itens[k]=r;salva();render();if(r.s==="p"){const t=document.querySelector(`[data-t="${b.dataset.i}"]`);if(t)t.focus()}}
+ else if(q("[data-resto]")){comodos(cur)[com][1].forEach((_,i)=>{const k=com+"."+i;if(!reg(cur,com,i).s)cur.itens[k]={s:"o"}});salva();render()}
+ else if(q("[data-xa]")){(cur.extras[com]=cur.extras[com]||[]).push({t:"",p:"pintura"});salva();render();const x=document.querySelectorAll("[data-xt]");x[x.length-1].focus()}
+ else if(b=q("[data-xd]")){cur.extras[com].splice(+b.dataset.xd,1);salva();render()}
+ else if(b=q("[data-exc]")){if(confirma(b,"Toque de novo para excluir")){L=L.filter(x=>x!==cur);cur=null;salva();vai("home")}}
+ else if(q("[data-limpa]")){cur.sig=[];salva();pinta()}
+ else if(b=q("[data-fim]")){const f=pends(cur).find(p=>!p.txt);
+  if(f){com=f.c;vai("chk");toast("Descreva a pendência para continuar");const t=document.querySelector(f.k==null?`[data-t="${f.i}"]`:`[data-xt="${f.k}"]`);t.classList.add("falta");t.focus();return}
+  const k=tot(cur),m=[!cur.sig.length?"sem assinatura":"",k.f<k.n?"com itens em branco":""].filter(Boolean).join(" e ");
+  if(!confirma(b,m?"Concluir "+m+"?":"Confirmar? Depois não dá para alterar"))return;
+  cur.fim=new Date().toISOString();if(salva())vai("ok");else cur.fim=null}
+ else if(q("[data-pdf]"))envia();else if(q("[data-baixa]"))envia(true);
+});
+document.addEventListener("input",e=>{const d=e.target.dataset,g=i=>cur.itens[com+"."+i];
+ if(d.t!=null){g(d.t).t=e.target.value;e.target.classList.remove("falta")}else if(d.p!=null)g(d.p).p=e.target.value;else if(d.xt!=null)cur.extras[com][d.xt].t=e.target.value;else if(d.xp!=null)cur.extras[com][d.xp].p=e.target.value;else if(e.target.id==="r-ob")cur.obs=e.target.value;else return;salva()});
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>

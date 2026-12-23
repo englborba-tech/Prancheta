@@ -1,6 +1,6 @@
-const CACHE="prancheta-v3";
+const CACHE="prancheta-v4";
 const FB="https://www.gstatic.com/firebasejs/10.12.2/";
-const ARQ=["./","index.html","manifest.json","icon-192.png","icon-512.png",
+const ARQ=["./","index.html","manifest.json","vistoria.html","manifest-vistoria.json","jspdf.umd.min.js","icon-192.png","icon-512.png",
   FB+"firebase-app-compat.js",FB+"firebase-auth-compat.js",FB+"firebase-firestore-compat.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(ARQ.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim();});

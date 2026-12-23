@@ -136,6 +136,7 @@ label.sw{display:flex;gap:8px;align-items:center;min-height:40px;cursor:pointer}
   <div class="legend"><span><i style="background:var(--org)"></i>Com pendência</span><span><i style="background:var(--ok)"></i>Sem pendência</span><span><i style="background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--mute)"></i>Sem vistoria</span></div>
   <div class="bld" id="bld"></div>
   <div id="flsum"></div>
+  <div class="row" style="justify-content:flex-start"><button class="btn alt" id="impBtn">Importar vistoria (PDF)</button><input type="file" id="impPdf" accept="application/pdf,.pdf" hidden></div>
 </section>
 <div class="sheet" id="sheet"><div class="pan" id="pan" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
@@ -271,6 +272,22 @@ function openSenha(n){const a=S.aptos[n];if(!a)return;
   $("fs").onsubmit=async e=>{e.preventDefault();if(!S.db)return;
     try{await S.db.collection(C.apto).doc(a.id).update({senha:$("f-senha").value.trim()});toast("Senha salva");closeSheet();setTimeout(()=>openApto(n),50)}catch(err){toast("Não salvou, tente de novo")}};
 }
+
+/* importa o PDF gerado pelo app de vistoria (vistoria.html): os dados vão nas palavras-chave do arquivo */
+$("impBtn").onclick=()=>$("impPdf").click();
+$("impPdf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||!S.db)return;let v;
+  try{const m=new TextDecoder("latin1").decode(await f.arrayBuffer()).match(/VIST1:([A-Za-z0-9_-]+)/);
+    v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
+    if(!/^\d{3,4}$/.test(v.apto)||!/^[\w-]+$/.test(v.id)||!/^[\w-]+$/.test(v.predio)||!Array.isArray(v.pend))throw 0}
+  catch(err){toast("Este PDF não foi gerado pelo app de vistoria");return}
+  const ps=v.pend.map((p,i)=>({id:v.id+"-"+(i+1),predio:v.predio,apto:v.apto,ordem:i+1,prof:PN[p.prof]?p.prof:"pedreiro",local:String(p.local||""),servico:String(p.servico||"")}));
+  const old=S.aptosAll.find(a=>pOf(a)===v.predio&&String(a.num)===v.apto),novas=ps.filter(p=>!S.pendAll.some(x=>x.id===p.id));
+  openSheet(`<h2>Importar apto ${esc(v.apto)}</h2><dl class="meta"><dt>Proprietário</dt><dd>${esc(v.prop||"—")}</dd><dt>Vistoria</dt><dd>${esc(v.data)} · ${esc(v.resp)}</dd></dl>${old&&old.vistoriado&&!old.excluida?`<p class="hint">Este apto já tem vistoria na Prancheta. Os dados serão atualizados e as pendências antigas continuam.</p>`:""}${ps.length?ps.map(p=>`<div class="note"><div class="tx"><small>${PN[p.prof]} · ${esc(p.local)}</small><span>${esc(p.servico)}</span></div></div>`).join(""):`<div class="empty">Sem pendências.</div>`}<div class="row"><button class="btn ghost" data-close>Cancelar</button><button class="btn alt" id="impOk">${novas.length||!ps.length?"Importar":"Já importado: atualizar dados"}</button></div>`,{t:"imp"});
+  $("impOk").onclick=async()=>{const b=S.db.batch(),d={predio:v.predio,num:v.apto,andar:Math.floor(+v.apto/100),vistoriado:true,excluida:false,data:String(v.data||""),tipo:String(v.tipo||"")};
+    if(v.prop)d.proprietario=String(v.prop);if(v.obs)d.obs=String(v.obs);
+    b.set(S.db.collection(C.apto).doc(old?old.id:v.predio+"-"+v.apto),d,{merge:true});
+    novas.forEach(({id,...p})=>b.set(S.db.collection(C.pend).doc(id),{...p,feito:false},{merge:true}));
+    try{await b.commit();closeSheet();toast("Apto "+v.apto+" importado")}catch(err){toast("Não importou, tente de novo")}}};
 
 /* eventos */
 function tab(w){const p=w==="prof";$("t-prof").setAttribute("aria-selected",p);$("t-predio").setAttribute("aria-selected",!p);$("v-prof").hidden=!p;$("v-predio").hidden=p;try{localStorage.setItem("bali-tab2",w)}catch(e){}}

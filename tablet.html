@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b222c">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest-tablet.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Vistorias</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Versão de tablet da Prancheta. CSS simples de propósito, para rodar em tablet antigo. */
+:root{--bg:#e9ecef;--ink:#151b23;--mute:#566271;--hd:#1b222c;--line:#d0d6dd;--card:#f8f9fa;--org:#c94a05;--ok:#d3e2f0;--okInk:#24507a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;margin:0;line-height:1.05}
+header{flex:none;background:var(--hd);color:#f2f4f7;padding:10px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+header h1{font-size:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header select{background:var(--hd);color:#f2f4f7;border:0;font:700 28px "Barlow Condensed",sans-serif;max-width:100%}
+#stats{font-size:14px;color:#c0c9d4}#stats b{color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#2c3643;border-radius:10px;padding:4px}
+.seg button{border:0;background:none;color:#c0c9d4;font-weight:600;min-height:44px;padding:0 14px;border-radius:7px}
+.seg button[aria-pressed=true]{background:#f2f4f7;color:#151b23}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+#esq,#dir{overflow-y:auto;padding:14px 16px;-webkit-overflow-scrolling:touch}
+#dir{background:var(--card);border-left:1px solid var(--line)}
+.fl{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin-bottom:6px}
+.ap{min-height:56px;border:0;border-radius:8px;font:700 20px/1.1 "Barlow Condensed",sans-serif;background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1.5px #b6bfc9;padding:2px}
+.ap small{display:block;font:600 12px Inter,sans-serif}
+.ap.ok{background:var(--ok);color:var(--okInk);box-shadow:none}
+.ap.pend{background:var(--org);color:#fff;box-shadow:none}
+.sel{outline:3px solid var(--ink);outline-offset:1px}
+.leg{font-size:13px;color:var(--mute);margin:10px 0 0}
+.pf{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:58px;margin-bottom:6px;padding:0 16px;border:0;border-radius:8px;background:var(--card);font-weight:600;font-size:17px;text-align:left}
+.pf b{font:700 24px "Barlow Condensed",sans-serif;color:var(--org)}.pf b.z{color:var(--okInk)}
+.cab{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.cab h2{font-size:34px}.cab p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.gr{font:700 21px "Barlow Condensed",sans-serif;margin:16px 0 6px}
+.nt{display:flex;align-items:center;width:100%;min-height:60px;margin-bottom:8px;padding:0;background:#fff3b0;color:#2b2508;border-radius:8px}
+.nt .mk{flex:1;display:flex;align-items:center;min-height:60px;border:0;background:none;text-align:left;padding:8px 6px 8px 14px;font-weight:500}
+.nt i{flex:none;width:30px;height:30px;border:2px solid #7d6d28;border-radius:8px;background:#fffdf0;margin-right:14px;display:grid;place-items:center}
+.nt i svg{display:none;width:22px;height:22px}
+.nt small{display:block;font-size:13px;font-weight:600;color:#65571c}
+.nt .ed{flex:none;border:0;background:none;min-height:60px;padding:0 14px;font-size:14px;font-weight:600;color:#65571c;text-decoration:underline}
+.nt.ft{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.nt.ft i{background:var(--okInk);border-color:var(--okInk)}.nt.ft i svg{display:block}
+.nt.ft span span{text-decoration:line-through}.nt.ft small,.nt.ft .ed{color:var(--mute)}
+.btn{min-height:50px;padding:0 18px;border:0;border-radius:10px;background:var(--org);color:#fff;font-weight:600}
+.btn.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #b6bfc9}
+.btn.x{background:transparent;color:#a82a1d;box-shadow:inset 0 0 0 1.5px #dba49d}
+.obs,.vz{color:var(--mute);font-size:14px;margin:8px 0 12px}.vz{font-size:16px;padding:18px 0}
+.acs{margin-top:14px}.acs .btn{margin:0 8px 8px 0}
+footer{flex:none;display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-top:1px solid var(--line);padding:0 16px;font-size:13px;color:var(--mute)}
+footer button{border:0;background:none;min-height:40px;text-decoration:underline;color:var(--mute)}
+.ov{position:fixed;top:0;left:0;right:0;bottom:0;z-index:5;background:rgba(10,15,22,.6);display:grid;place-items:center;padding:12px}
+.ov form{background:var(--card);border-radius:14px;padding:18px;width:100%;max-width:600px;max-height:100%;overflow:auto}
+.ov h2{font-size:28px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.ov label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+.ov input,.ov select,.ov textarea{display:block;width:100%;min-height:48px;margin-top:4px;padding:10px 12px;border:1.5px solid #b6bfc9;border-radius:8px;background:#fff;font-size:16px;font-weight:400}
+.ov .bs{display:flex;justify-content:flex-end}.ov .bs .btn{margin-left:8px}.ov .bs .x{margin:0 auto 0 0}
+#login{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9;background:var(--hd);color:#f2f4f7;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:10vw}
+#login h1{font-size:56px}#login p{color:#c0c9d4;max-width:32em;margin:10px 0 24px}
+#toast{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);z-index:10;background:var(--hd);color:#fff;padding:12px 20px;border-radius:10px;font-weight:500}
+:focus-visible{outline:3px solid var(--okInk);outline-offset:2px}
+@media(max-width:760px) and (orientation:portrait){
+ header{grid-template-columns:minmax(0,1fr)}
+ main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #esq{max-height:46vh;padding:12px 16px 8px}#dir{border-left:0;border-top:1px solid var(--line)}
+ .ap{min-height:46px;font-size:18px}.fl{margin-bottom:5px}
+ #esq.pfs{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}.pf{min-height:50px}
+}
+@media(max-height:640px) and (orientation:landscape){.ap{min-height:46px;font-size:18px}.fl{gap:5px;margin-bottom:5px}.pf{min-height:50px}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1 id="nome">Vistorias</h1><select id="psel" aria-label="Prédio" hidden></select><div id="stats"></div></div>
+ <div class="seg"><button data-modo="apto">Por apartamento</button><button data-modo="prof">Por profissional</button></div>
+</header>
+<main><section id="esq"></section><section id="dir"></section></main>
+<footer><span id="st">Conectando…</span><button id="sair">Sair da conta</button></footer>
+<div class="ov" id="ov" hidden></div>
+<div id="toast" role="status" hidden></div>
+<div id="login" hidden><h1>Vistorias</h1><p>Entre com a mesma conta Google da Prancheta. Só precisa fazer isso uma vez neste tablet.</p><button class="btn" id="entrar">Entrar com Google</button></div>
+<script>
+(function(){
+const PROFS=[["eletrica","Elétrica"],["hidraulica","Hidráulica"],["esquadrias","Esquadrias"],["portas","Portas"],["pintura","Pintura"],["pedreiro","Pedreiro"],["limpeza","Limpeza"]];
+const PN={};PROFS.forEach(p=>PN[p[0]]=p[1]);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const S={predios:{},aptosAll:[],pendAll:[],aptos:{},pend:[],pid:null,cfg:{},modo:"apto",apto:null,prof:"eletrica",senha:false,pronto:0,erro:""};
+const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},le=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let tt;const toast=t=>{$("toast").textContent=t;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,2600)};
+const abertas=f=>S.pend.filter(p=>!p.feito&&f(p)).length;
+const ordem=(a,b)=>(a.feito?1:0)-(b.feito?1:0)||(+a.apto)-(+b.apto)||(a.ordem||0)-(b.ordem||0);
+const andares=()=>Math.max.apply(null,[S.cfg.andares||1].concat(Object.keys(S.aptos).map(n=>+S.aptos[n].andar||0)));
+const CK='<i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>';
+
+function derivar(){
+ const ids=Object.keys(S.predios);
+ if(!S.predios[S.pid]){const g=le("prancheta-predio");S.pid=S.predios[g]?g:ids[0]||null}
+ S.cfg=Object.assign({andares:7,porAndar:5},S.predios[S.pid]);
+ const meu=x=>(x.predio||"bali")===S.pid&&!x.excluida;
+ S.aptos={};S.aptosAll.filter(meu).forEach(a=>S.aptos[String(a.num)]=a);
+ S.pend=S.pendAll.filter(meu);
+ const v=ids.length>1;$("psel").hidden=!v;$("nome").hidden=v;$("nome").textContent=S.cfg.nome||"Vistorias";
+ $("psel").innerHTML=ids.map(i=>`<option value="${esc(i)}" ${i===S.pid?"selected":""}>${esc(S.predios[i].nome||i)}</option>`).join("");
+ if(!S.apto&&S.pend.length){const p=S.pend.slice().sort(ordem)[0];S.apto=String(p.apto)}
+}
+function nota(p,rot){return`<div class="nt ${p.feito?"ft":""}"><button class="mk" data-mk="${esc(p.id)}" aria-pressed="${!!p.feito}">${CK}<span><small>${esc(rot)}</small><span>${esc(p.servico)}</span></span></button><button class="ed" data-ed="${esc(p.id)}">Editar</button></div>`}
+function render(){
+ derivar();
+ document.querySelectorAll("[data-modo]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.modo===S.modo));
+ if(S.erro||S.pronto<3){$("esq").innerHTML="";$("dir").innerHTML=`<p class="vz">${esc(S.erro||"Carregando as vistorias…")}</p>`;return}
+ const F=andares(),P=S.cfg.porAndar,ab=abertas(()=>true),vi=Object.keys(S.aptos).filter(n=>S.aptos[n].vistoriado).length;
+ $("stats").innerHTML=`<b>${ab}</b> abertas, <b>${S.pend.length-ab}</b> feitas, <b>${vi}</b> de ${F*P} aptos vistoriados`;
+ const E=$("esq"),D=$("dir");E.className=S.modo==="prof"?"pfs":"";
+ if(S.modo==="apto"){
+  let h="";
+  for(let f=F;f>=1;f--){h+=`<div class="fl" style="--n:${P}">`;
+   for(let i=1;i<=P;i++){const n=String(f*100+i),a=S.aptos[n],o=abertas(p=>String(p.apto)===n),c=o?"pend":a&&a.vistoriado?"ok":"";
+    h+=`<button class="ap ${c} ${n===S.apto?"sel":""}" data-ap="${n}">${n}<small>${o?o+" pend.":c?"ok":"a vistoriar"}</small></button>`}
+   h+="</div>"}
+  E.innerHTML=h;D.innerHTML=ficha(S.apto);
+ }else{
+  E.innerHTML=PROFS.map(p=>{const o=abertas(x=>x.prof===p[0]);return`<button class="pf ${p[0]===S.prof?"sel":""}" data-pf="${p[0]}">${p[1]}<b class="${o?"":"z"}">${o}</b></button>`}).join("");
+  const it=S.pend.filter(p=>p.prof===S.prof).sort(ordem);let h=`<div class="cab"><h2>${PN[S.prof]}</h2></div>`,k="";
+  if(!it.length)h+='<p class="vz">Nenhum serviço para este profissional.</p>';
+  it.forEach(p=>{const g=p.feito?"Feitas":"Apto "+p.apto;if(g!==k){k=g;h+=`<div class="gr">${esc(g)}</div>`;const a=S.aptos[p.apto];if(!p.feito&&a&&a.obs&&a.obsProf===S.prof)h+=`<p class="obs">${esc(a.obs)}</p>`}
+   h+=nota(p,(p.feito?"Apto "+p.apto+", ":"")+(p.local||"Geral"))});
+  D.innerHTML=h;
+ }
+}
+function ficha(n){
+ if(!n)return'<p class="vz">Toque em um apartamento para ver as pendências.</p>';
+ const a=S.aptos[n],ps=S.pend.filter(p=>String(p.apto)===n).sort(ordem);let h=`<div class="cab"><div><h2>Apto ${esc(n)}</h2>`;
+ if(a)h+=`<p>${esc([a.proprietario,a.tipo,a.data?"vistoria em "+a.data:"vistoria sem data"].filter(Boolean).join(", "))}</p>`;
+ h+="</div></div>";
+ if(a&&a.obs)h+=`<p class="obs">${esc(a.obs)}</p>`;
+ if(!a||!a.vistoriado)h+='<p class="vz">Vistoria ainda não registrada.</p>';
+ else if(!ps.length)h+='<p class="vz">Vistoriado, sem pendências.</p>';
+ h+=ps.map(p=>nota(p,(PN[p.prof]||"")+(p.local?", "+p.local:""))).join("");
+ h+=`<div class="acs">${a&&a.vistoriado?"":'<button class="btn" data-vi>Registrar vistoria</button>'}<button class="btn ${a&&a.vistoriado?"":"g"}" data-novo>Adicionar pendência</button>${a&&a.vistoriado?'<button class="btn g" data-vi>Editar vistoria</button>':""}${a&&a.senha?`<button class="btn g" data-se>${S.senha?"Senha: "+esc(a.senha):"Mostrar senha"}</button>`:""}</div>`;
+ return h}
+
+let db;
+/* offline o Firestore guarda e envia depois, então a tela não espera a resposta */
+const grava=(pr,msg)=>{toast(navigator.onLine?msg:msg+" (envia quando voltar a internet)");pr.catch(e=>toast(e.code==="permission-denied"?"Sem permissão para salvar":"Não salvou, tente de novo"))};
+const fecha=()=>{$("ov").hidden=true;$("ov").innerHTML=""};
+function abre(h,salvar){$("ov").innerHTML=`<form>${h}</form>`;$("ov").hidden=false;$("ov").firstChild.onsubmit=e=>{e.preventDefault();salvar()}}
+const V=id=>$(id).value.trim();
+function formPend(p){
+ const o=p||{apto:S.apto,prof:"eletrica"};
+ abre(`<h2>${p?"Editar pendência":"Nova pendência"}, apto ${esc(o.apto)}</h2><div class="two"><label>Profissional<select id="fp">${PROFS.map(x=>`<option value="${x[0]}" ${x[0]===o.prof?"selected":""}>${x[1]}</option>`).join("")}</select></label><label>Local<input id="fl" value="${esc(o.local)}" placeholder="Cozinha, suíte…"></label></div><label>Serviço<textarea id="fs" rows="2" required>${esc(o.servico)}</textarea></label><div class="bs">${p?'<button type="button" class="btn x" id="del">Excluir</button>':""}<button type="button" class="btn g" data-fecha>Cancelar</button><button class="btn">Salvar</button></div>`,()=>{
+  const d={prof:V("fp"),local:V("fl"),servico:V("fs")};if(!d.servico){toast("Escreva o serviço");return}
+  const c=db.collection(C.pend);
+  if(p)grava(c.doc(p.id).update(d),"Pendência salva");
+  else grava(c.add(Object.assign(d,{predio:S.pid,apto:o.apto,feito:false,ordem:Date.now()})),"Pendência adicionada");
+  fecha()});
+ if(p)$("del").onclick=function(){if(!this.dataset.ok){this.dataset.ok=1;this.textContent="Confirmar exclusão";return}grava(db.collection(C.pend).doc(p.id).update({excluida:true}),"Pendência excluída");fecha()};
+}
+function formVist(n){
+ const a=S.aptos[n]||{},t=a.tipo||"";
+ abre(`<h2>Vistoria do apto ${esc(n)}</h2><label>Proprietário<input id="vp" value="${esc(a.proprietario)}"></label><div class="two"><label>Data<input id="vd" value="${esc(a.vistoriado?a.data:new Date().toLocaleDateString("pt-BR"))}" placeholder="dd/mm/aaaa"></label><label>Tipo<select id="vt">${["","1 quarto","2 quartos"].map(x=>`<option value="${x}" ${x===t?"selected":""}>${x||"Não informado"}</option>`).join("")}</select></label></div><label>Senha da porta<input id="vs" value="${esc(a.senha)}" autocomplete="off"></label><div class="bs"><button type="button" class="btn g" data-fecha>Cancelar</button><button class="btn">Salvar</button></div>`,()=>{
+  const id=a.id||S.pid+"-"+n;
+  grava(db.collection(C.apto).doc(id).set({predio:S.pid,num:n,andar:Math.floor(+n/100),proprietario:V("vp"),data:V("vd"),tipo:V("vt"),senha:V("vs"),vistoriado:true,excluida:false},{merge:true}),"Vistoria salva");fecha()});
+}
+document.addEventListener("click",e=>{
+ const q=s=>e.target.closest(s);let b;
+ if(q("[data-fecha]"))return fecha();
+ if(b=q("[data-modo]")){S.modo=b.dataset.modo;guarda("vist-modo",S.modo);S.senha=false;render();$("dir").scrollTop=0}
+ else if(b=q("[data-ap]")){S.apto=b.dataset.ap;S.senha=false;render();$("dir").scrollTop=0}
+ else if(b=q("[data-pf]")){S.prof=b.dataset.pf;render();$("dir").scrollTop=0}
+ else if(b=q("[data-mk]")){const p=S.pend.find(x=>x.id===b.dataset.mk);if(p){const v=!p.feito;grava(db.collection(C.pend).doc(p.id).update({feito:v,feitoEm:v?new Date().toISOString():null}),v?"Marcada como feita":"Reaberta")}}
+ else if(b=q("[data-ed]")){const p=S.pend.find(x=>x.id===b.dataset.ed);if(p)formPend(p)}
+ else if(q("[data-novo]"))formPend();
+ else if(q("[data-vi]"))formVist(S.apto);
+ else if(q("[data-se]")){S.senha=!S.senha;render()}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fecha()});
+$("psel").onchange=e=>{S.pid=e.target.value;S.apto=null;guarda("prancheta-predio",S.pid);render()};
+if(le("vist-modo")==="prof")S.modo="prof";
+const C={pred:"prancheta_predios",apto:"prancheta_aptos",pend:"prancheta_pendencias"};
+const firebaseConfig={apiKey:"AIzaSyBWsU8yswapQOqpo7GvNni0l0SGNLcr_10",authDomain:"financias-c809d.firebaseapp.com",projectId:"financias-c809d",storageBucket:"financias-c809d.firebasestorage.app",messagingSenderId:"109196671935",appId:"1:109196671935:web:ca3465a6b6fb215ffb7f0a"};
+
+firebase.initializeApp(firebaseConfig);
+db=firebase.firestore();db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+const auth=firebase.auth();let subs=[],importado=false;
+$("entrar").onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+  try{await auth.signInWithPopup(p)}catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")auth.signInWithRedirect(p);else toast("Não foi possível entrar ("+e.code+")")}};
+
+$("sair").onclick=function(){if(!this.dataset.ok){this.dataset.ok=1;this.textContent="Confirmar saída";setTimeout(()=>{delete this.dataset.ok;this.textContent="Sair da conta"},4000);return}auth.signOut()};
+async function importar(){
+  if(importado)return;importado=true;
+  let j;try{const r=await fetch("dados/prancheta.json",{cache:"no-cache"});if(!r.ok)return;j=await r.json()}catch(e){return}
+  const grupos=[[C.pred,j.predios||[]],[C.apto,j.aptos||[]],[C.pend,j.pendencias||[]]];
+  let batch=db.batch(),n=0,tot=0;
+  for(const [col,itens] of grupos){
+    const snap=await db.collection(col).get();const ex={};snap.docs.forEach(d=>ex[d.id]=d.data());
+    for(const it of itens){const {id,...v}=it;const cur=ex[id];const rev=v.rev||1;
+      if(cur&&(cur.rev||1)>=rev)continue;
+      if(cur){delete v.feito;delete v.feitoEm}else if(col===C.pend){v.feito=v.feito||false}
+      batch.set(db.collection(col).doc(id),v,{merge:true});n++;tot++;
+      if(n>=400){await batch.commit();batch=db.batch();n=0}}
+  }
+  if(n)await batch.commit();
+  if(tot)toast(`${tot} ite${tot===1?"m":"ns"} novo${tot===1?"":"s"} da vistoria`);
+}
+
+auth.onAuthStateChanged(u=>{
+ subs.forEach(f=>f());subs=[];S.pronto=0;S.erro="";S.aptosAll=[];S.pendAll=[];S.predios={};fecha();$("login").hidden=!!u;render();if(!u)return;
+ const st=()=>$("st").textContent=navigator.onLine?"Sincronizado com o celular":"Sem internet: o que marcar é enviado depois";
+ window.ononline=window.onoffline=st;st();
+ const ouve=(col,fn)=>{let um=false;subs.push(db.collection(col).onSnapshot(s=>{fn(s.docs.map(d=>Object.assign({},d.data(),{id:d.id})));if(!um){um=true;if(++S.pronto===3)importar().catch(()=>toast("Não consegui importar vistorias novas"))}render()},
+  e=>{S.erro=e.code==="permission-denied"?"A conta "+u.email+" não tem acesso. Saia e entre com a conta da Prancheta.":"Erro ao carregar ("+e.code+").";render()}))};
+ ouve(C.pred,l=>{S.predios={};l.forEach(p=>{if(!p.excluida)S.predios[p.id]=p})});ouve(C.apto,l=>S.aptosAll=l);ouve(C.pend,l=>S.pendAll=l);
+});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>

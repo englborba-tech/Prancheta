@@ -129,7 +129,7 @@ function render(){
   const ps=pends(v);
   M.innerHTML=`<div class="in"><h2>Vistoria concluída</h2><p class="mu">${ps.length} pendência${ps.length===1?"":"s"}.</p><button class="btn w" data-pdf>Enviar o PDF</button><p class="mu">Escolha o WhatsApp e mande para o Lucas como documento.</p><button class="btn g w" data-baixa>Salvar o PDF no tablet</button>${ps.length?`<p class="sub">Pendências anotadas</p><ul class="pd">${ps.map(p=>`<li><b>${esc(p.local)}</b>: ${esc(p.txt)}</li>`).join("")}</ul>`:""}</div>`;
  }
- if(tela==="chk"&&!v.fim&&!tot(v).f)$("m").querySelector(".in").insertAdjacentHTML("beforeend",'<button class="lk" data-exc>Excluir esta vistoria</button>');
+ if(v&&(tela==="chk"||tela==="rev"||tela==="ok"))$("m").querySelector(".in").insertAdjacentHTML("beforeend",'<button class="lk" style="color:#b3261e;margin-top:14px" data-exc>Excluir esta vistoria</button>');
 }
 /* os dados vão também dentro do PDF (palavras-chave) para a Prancheta importar */
 function dados(v){const j=JSON.stringify({v:1,fase:"previa",id:v.id,predio:"bali",apto:v.apto,tipo:v.tipo,resp:v.resp,data:br(v.data),obs:v.obs,pend:pends(v).map(p=>({prof:p.prof,local:p.local,servico:p.txt}))});
@@ -176,7 +176,7 @@ document.addEventListener("click",e=>{
  else if(q("[data-resto]")){comodos(cur)[com][1].forEach((_,i)=>{const k=com+"."+i;if(!reg(cur,com,i).s)cur.itens[k]={s:"o"}});salva();render()}
  else if(q("[data-xa]")){(cur.extras[com]=cur.extras[com]||[]).push({t:"",p:"pintura"});salva();render();const x=document.querySelectorAll("[data-xt]");x[x.length-1].focus()}
  else if(b=q("[data-xd]")){cur.extras[com].splice(+b.dataset.xd,1);salva();render()}
- else if(b=q("[data-exc]")){if(confirma(b,"Toque de novo para excluir")){L=L.filter(x=>x!==cur);cur=null;salva();vai("home")}}
+ else if(b=q("[data-exc]")){if(confirma(b,cur.fim&&!cur.env?"O PDF ainda não foi enviado. Toque de novo para excluir":"Isso apaga tudo do apto "+cur.apto+". Toque de novo para excluir")){const n=cur.apto;L=L.filter(x=>x!==cur);cur=null;if(salva())toast("Vistoria do "+n+" excluída");vai("home")}}
  else if(b=q("[data-fim]")){const f=pends(cur).find(p=>!p.txt);
   if(f){com=f.c;vai("chk");toast("Descreva a pendência para continuar");const t=document.querySelector(f.k==null?`[data-t="${f.i}"]`:`[data-xt="${f.k}"]`);t.classList.add("falta");t.focus();return}
   const k=tot(cur),m=k.f<k.n?"com itens em branco":"";

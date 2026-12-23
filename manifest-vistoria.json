@@ -1,7 +1,7 @@
 {
- "name": "Vistoria Bali",
+ "name": "Vistoria prévia Bali",
  "short_name": "Vistoria",
- "description": "Vistoria de entrega",
+ "description": "Vistoria prévia",
  "start_url": "./vistoria.html",
  "scope": "./vistoria.html",
  "display": "standalone",

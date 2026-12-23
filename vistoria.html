@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest-vistoria.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Vistoria Bali</title>
+<title>Vistoria prévia</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* App do funcionário: sem login, tudo guardado só neste aparelho. */
@@ -53,8 +53,8 @@ input,select,textarea{display:block;width:100%;min-height:50px;margin-top:4px;pa
 .av{background:#fff3b0;color:#2b2508;border-radius:8px;padding:12px 14px;margin:0 0 14px}
 .mu{color:var(--mute);margin:6px 0 16px}
 ul.pd{margin:0 0 18px;padding-left:20px}ul.pd li{margin-bottom:6px}
-.termo{background:var(--card);border-radius:10px;padding:14px 16px;font-size:15px;margin-bottom:16px}.termo p{margin:0 0 10px}.termo p:last-child{margin:0}
-#sig{display:block;width:100%;background:#fff;border:1.5px solid #aab4bf;border-radius:8px;touch-action:none}
+.fl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 -3px 6px}.ap{min-height:58px;margin:0 3px;border:0;border-radius:8px;background:var(--card);box-shadow:inset 0 0 0 1.5px #aab4bf;font:700 21px/1.1 "Barlow Condensed",sans-serif;padding:2px}
+.ap small{display:block;font:600 12px Inter,sans-serif}.ap.c{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}.ap.f{background:var(--ok);color:#fff;box-shadow:none}.ap.a{background:var(--org);color:#fff;box-shadow:none}
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:10;background:var(--hd);color:#fff;padding:12px 20px;border-radius:10px;font-weight:500;max-width:90vw}
 :focus-visible{outline:3px solid #2f73b0;outline-offset:2px}
 @media(max-width:560px){.dt{grid-template-columns:1fr}.dt>*+*{margin:8px 0 0!important}.bs button{padding:0 11px}}
@@ -69,17 +69,18 @@ ul.pd{margin:0 0 18px;padding-left:20px}ul.pd li{margin-bottom:6px}
 <script src="jspdf.umd.min.js"></script>
 <script>
 (function(){
-const ESQ="Esquadrias",PRP="Piso e revestimentos das paredes",ACB="Acabamentos (registros, torneiras, monocomando, etc.)",AR="Ponto de ar-condicionado";
-const COZ=["Cozinha/área de serviço",["Granitos",ESQ,PRP,"Metais","Rejuntes","Pintura","Forro","Iluminação",ACB,"Pontos de máquina de lavar roupas","Tomadas","Ponto de interfone"]];
-const SALA=["Sala/copa",[ESQ,"Piso","Rejuntes","Pintura","Forro","Iluminação","Tomadas","Ponto de internet e tv a cabo",AR]];
-const SUI=["Suíte",["Granitos",ESQ,PRP,"Metais","Rejuntes","Pintura","Forro","Iluminação",ACB,"Tomadas","Portas",AR]];
-const QUA=["Quarto",[ESQ,"Piso","Rejuntes","Pintura","Forro","Iluminação","Tomadas","Porta",AR]];
-const BAN=["Banheiro social",["Granitos",ESQ,PRP,"Louças/torneiras","Rejuntes","Pintura","Forro","Iluminação",ACB,"Tomadas","Portas"]];
-const GER=["Corredores/geral",["QDC com disjuntores tagueados","Piso","Rejuntes","Pintura","Forro","Iluminação","Vaga de garagem","Tomadas"]];
+const ESQ="Esquadrias",PRP="Piso e revestimentos das paredes",ACB="Acabamentos (registros, torneiras, monocomando, etc.)",AR="Ponto de ar-condicionado",VAZ="Teste de vazamento, com a água aberta (torneira, sifão, cuba e registros)",RAL="Ralos e caimento do piso (testar com água)",VID="Vidros sem riscos ou trincas",VAS="Vaso sanitário (testar descarga, passagem de água e tampa)",ROD="Rodapés";
+/* aptos que já passaram pela vistoria final com o cliente (mantido pelo Claude) */
+const FINAL=["101","203","301","305","402","403","405","503","601","604","701","702","704","705"];
+const COZ=["Cozinha/área de serviço",["Granitos",ESQ,PRP,"Metais","Rejuntes","Pintura","Forro","Iluminação",ACB,"Pontos de máquina de lavar roupas","Tomadas","Ponto de interfone",VAZ,RAL,VID]];
+const SALA=["Sala/copa",[ESQ,"Piso","Rejuntes","Pintura","Forro","Iluminação","Tomadas","Ponto de internet e tv a cabo",AR,"Porta de entrada e fechadura eletrônica",VID,ROD]];
+const SUI=["Suíte",["Granitos",ESQ,PRP,"Metais","Rejuntes","Pintura","Forro","Iluminação",ACB,"Tomadas","Portas",AR,"Louças",VAS,VAZ,RAL,VID,ROD]];
+const QUA=["Quarto",[ESQ,"Piso","Rejuntes","Pintura","Forro","Iluminação","Tomadas","Porta",AR,VID,ROD]];
+const BAN=["Banheiro social",["Granitos",ESQ,PRP,"Louças/torneiras","Rejuntes","Pintura","Forro","Iluminação",ACB,"Tomadas","Portas",VAS,VAZ,RAL,VID]];
+const GER=["Corredores/geral",["QDC com disjuntores tagueados","Piso","Rejuntes","Pintura","Forro","Iluminação","Vaga de garagem","Tomadas",ROD,"Limpeza geral (restos de laca, cola, fita e teias)"]];
 const MOD={"1 quarto":[COZ,SALA,QUA,BAN,GER],"2 quartos":[COZ,SALA,SUI,QUA,BAN,GER]};
 const PROFS=[["eletrica","Elétrica"],["hidraulica","Hidráulica"],["esquadrias","Esquadrias"],["portas","Portas"],["pintura","Pintura"],["pedreiro","Pedreiro"],["limpeza","Limpeza"]];
-const prof=n=>/^Esq/.test(n)?"esquadrias":/^Porta/.test(n)?"portas":/^(Pintura|Forro)/.test(n)?"pintura":/^(Metais|Acab|Louças|Pontos de máq)/.test(n)?"hidraulica":/^(Ilum|Tomadas|Ponto |QDC)/.test(n)?"eletrica":"pedreiro";
-const TERMO=d=>["Ao assinar esse termo o proprietário reconhece que recebeu todos os controles dos portões das garagens, cuja quantidade é equivalente ao quantitativo de vagas que o mesmo possui no empreendimento.","Afirma, também, o recebimento de todas as chaves internas do imóvel, assim como a senha da porta de entrada.","Desta forma, o (a) recebedor (a) das chaves DECLARA que passou a exercer a posse do imóvel, podendo dele usar, gozar/fruir e/ou dispor, conforme desejar.","DECLARA ainda que, recebeu o bem nas exatas condições aferidas, ratificadas e aceitas durante a vistoria do imóvel que realizou em "+d+"."];
+const prof=n=>/^(Esq|Vidros)/.test(n)?"esquadrias":/^Porta/.test(n)?"portas":/^(Pintura|Forro)/.test(n)?"pintura":/^(Metais|Acab|Louças|Pontos de máq|Teste|Ralos|Vaso)/.test(n)?"hidraulica":/^(Ilum|Tomadas|Ponto |QDC)/.test(n)?"eletrica":/^Limpeza/.test(n)?"limpeza":"pedreiro";
 const $=id=>document.getElementById(id),esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const KEY="vistorias-bali-v1";let L=[],cur=null,tela="home",com=0,nova=null,tt;
 try{L=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
@@ -95,21 +96,22 @@ function pends(v){const o=[];comodos(v).forEach((cm,c)=>{cm[1].forEach((nm,i)=>{
  (v.extras[c]||[]).forEach((r,k)=>o.push({c,k,local:cm[0],item:"",txt:(r.t||"").trim(),prof:r.p}))});return o}
 const sel=(a,v)=>`<select ${a} aria-label="Profissional">${PROFS.map(p=>`<option value="${p[0]}" ${p[0]===v?"selected":""}>${p[1]}</option>`).join("")}</select>`;
 
+function grade(){let h="";for(let f=7;f>=1;f--){h+='<div class="fl">';for(let i=1;i<=5;i++){const n=""+(f*100+i),x=L.find(y=>y.apto===n);
+ const e=x?(x.fim?["f","prévia feita"]:["a","em andamento"]):FINAL.indexOf(n)>=0?["c","já vistoriado"]:["","a fazer"];h+=`<button class="ap ${e[0]}" data-n="${n}">${n}<small>${e[1]}</small></button>`}h+="</div>"}return h}
 function vai(t){tela=t;render();$("m").scrollTop=0}
 function render(){
  const v=cur,M=$("m");$("ini").hidden=tela==="home";$("tabs").hidden=!(tela==="chk"||tela==="rev");$("pe").hidden=$("tabs").hidden;
- $("t1").textContent=v&&tela!=="home"&&tela!=="nova"?"Apto "+v.apto:"Bali Residence";$("t2").textContent=tela==="home"?"Vistoria de entrega":tela==="nova"?"Nova vistoria":[v.tipo,v.prop].filter(Boolean).join(", ");
+ $("t1").textContent=v&&tela!=="home"&&tela!=="nova"?"Apto "+v.apto:"Bali Residence";$("t2").textContent=tela==="home"?"Vistoria prévia":tela==="nova"?"Apto "+nova.apto+", nova vistoria prévia":v.tipo+", vistoria prévia";
  if(!$("tabs").hidden){
-  $("tabs").innerHTML=comodos(v).map((c,i)=>{const x=cont(v,i);return`<button data-c="${i}" aria-current="${tela==="chk"&&i===com}">${esc(c[0])}<small>${x.f} de ${x.n}</small></button>`}).join("")+`<button data-rev aria-current="${tela==="rev"}">Finalizar<small>assinatura</small></button>`;
+  $("tabs").innerHTML=comodos(v).map((c,i)=>{const x=cont(v,i);return`<button data-c="${i}" aria-current="${tela==="chk"&&i===com}">${esc(c[0])}<small>${x.f} de ${x.n}</small></button>`}).join("")+`<button data-rev aria-current="${tela==="rev"}">Finalizar<small>revisão</small></button>`;
   const a=$("tabs").querySelector("[aria-current=true]");if(a)$("tabs").scrollLeft=a.offsetLeft-60;
  }
  if(tela==="home"){
-  const c=x=>{const k=tot(x),f=x.fim;return`<button class="cd" data-ab="${x.id}"><div><b>Apto ${esc(x.apto)}</b><span>${esc([x.prop,br(x.data)].filter(Boolean).join(", "))}</span></div><em class="${f?"f":""}">${f?(x.env?"PDF gerado":"Falta enviar o PDF"):k.f+" de "+k.n+" itens"}</em></button>`};
+  const c=x=>{const k=tot(x),f=x.fim;return`<button class="cd" data-ab="${x.id}"><div><b>Apto ${esc(x.apto)}</b><span>${esc(br(x.data)+", "+x.resp)}</span></div><em class="${f?"f":""}">${f?(x.env?"PDF gerado":"Falta enviar o PDF"):k.f+" de "+k.n+" itens"}</em></button>`};
   const a=L.filter(x=>!x.fim),f=L.filter(x=>x.fim);
-  M.innerHTML=`<div class="in"><button class="btn w" data-nova>Nova vistoria</button>${a.length?`<p class="sub">Em andamento</p>`+a.map(c).join(""):""}${f.length?`<p class="sub">Concluídas</p>`+f.map(c).join(""):""}${L.length?"":'<p class="mu" style="margin-top:20px">As vistorias feitas neste aparelho aparecem aqui.</p>'}</div>`;
+  M.innerHTML=`<div class="in"><p class="mu" style="margin-top:0">Toque no apartamento para começar a vistoria prévia.</p>${grade()}${a.length?`<p class="sub">Em andamento</p>`+a.map(c).join(""):""}${f.length?`<p class="sub">Concluídas</p>`+f.map(c).join(""):""}</div>`;
  }else if(tela==="nova"){
-  let op='<option value="">Escolha</option>';for(let f=1;f<=7;f++)for(let i=1;i<=5;i++){const n=""+(f*100+i);op+=`<option ${n===nova.apto?"selected":""}>${n}</option>`}
-  M.innerHTML=`<div class="in"><div class="two"><label>Apartamento<select id="n-ap">${op}</select></label><label>Data da vistoria<input type="date" id="n-dt" value="${nova.data}"></label></div><div class="lb">Tipo do apartamento</div><div class="tp">${Object.keys(MOD).map(t=>`<button data-tp="${t}" aria-pressed="${t===nova.tipo}">${t}</button>`).join("")}</div><label>Proprietário<input id="n-pr" value="${esc(nova.prop)}" autocomplete="off"></label><label>Responsável pela vistoria<input id="n-rs" value="${esc(nova.resp)}" autocomplete="off"></label><button class="btn w" data-comecar>Começar a vistoria</button></div>`;
+  M.innerHTML=`<div class="in"><label>Data da vistoria<input type="date" id="n-dt" value="${nova.data}"></label><div class="lb">Tipo do apartamento</div><div class="tp">${Object.keys(MOD).map(t=>`<button data-tp="${t}" aria-pressed="${t===nova.tipo}">${t}</button>`).join("")}</div><label>Responsável pela vistoria<input id="n-rs" value="${esc(nova.resp)}" autocomplete="off"></label><button class="btn w" data-comecar>Começar a vistoria</button></div>`;
  }else if(tela==="chk"){
   const cm=comodos(v)[com];
   M.innerHTML=`<div class="in"><div class="tt"><h2>${esc(cm[0])}</h2><button class="lk" data-resto>Marcar o resto como OK</button></div>`+cm[1].map((nm,i)=>{const r=reg(v,com,i);
@@ -121,37 +123,25 @@ function render(){
   const k=tot(v),ps=pends(v);
   M.innerHTML=`<div class="in">${k.f<k.n?`<p class="av">Ainda há ${k.n-k.f} ite${k.n-k.f===1?"m":"ns"} sem marcação: ${esc(comodos(v).map((c,i)=>[c[0],cont(v,i)]).filter(x=>x[1].f<x[1].n).map(x=>x[0]+" ("+(x[1].n-x[1].f)+")").join(", "))}.</p>`:""}
   <h2>Pendências (${ps.length})</h2>${ps.length?`<ul class="pd">${ps.map(p=>`<li><b>${esc(p.local)}</b>${p.item?", "+esc(p.item):""}: ${p.txt?esc(p.txt):'<b style="color:#b3261e">falta descrever</b>'}</li>`).join("")}</ul>`:'<p class="mu">Nenhuma pendência anotada.</p>'}
-  <label>Observações<textarea id="r-ob" rows="2">${esc(v.obs)}</textarea></label>
-  <div class="termo">${TERMO(br(v.data)).map(p=>`<p>${esc(p)}</p>`).join("")}</div>
-  <div class="tt" style="margin:0"><span class="lb">Assinatura do proprietário</span><button class="lk" data-limpa>Limpar</button></div><canvas id="sig" aria-label="Área de assinatura"></canvas><p class="mu">Peça para o proprietário assinar com o dedo.</p></div>`;
-  $("pe").innerHTML=`<button class="btn g" data-c="${comodos(v).length-1}">Voltar</button><button class="btn" data-fim>Concluir vistoria</button>`;armaSig();
+  <label>Observações<textarea id="r-ob" rows="2">${esc(v.obs)}</textarea></label></div>`;
+  $("pe").innerHTML=`<button class="btn g" data-c="${comodos(v).length-1}">Voltar</button><button class="btn" data-fim>Concluir vistoria</button>`;
  }else{
   const ps=pends(v);
-  M.innerHTML=`<div class="in"><h2>Vistoria concluída</h2><p class="mu">${ps.length} pendência${ps.length===1?"":"s"}. ${v.sig.length?"Termo assinado pelo proprietário.":"Termo sem assinatura."}</p><button class="btn w" data-pdf>Enviar o PDF</button><p class="mu">Escolha o WhatsApp e mande para o Lucas como documento.</p><button class="btn g w" data-baixa>Salvar o PDF no tablet</button>${ps.length?`<p class="sub">Pendências anotadas</p><ul class="pd">${ps.map(p=>`<li><b>${esc(p.local)}</b>: ${esc(p.txt)}</li>`).join("")}</ul>`:""}</div>`;
+  M.innerHTML=`<div class="in"><h2>Vistoria concluída</h2><p class="mu">${ps.length} pendência${ps.length===1?"":"s"}.</p><button class="btn w" data-pdf>Enviar o PDF</button><p class="mu">Escolha o WhatsApp e mande para o Lucas como documento.</p><button class="btn g w" data-baixa>Salvar o PDF no tablet</button>${ps.length?`<p class="sub">Pendências anotadas</p><ul class="pd">${ps.map(p=>`<li><b>${esc(p.local)}</b>: ${esc(p.txt)}</li>`).join("")}</ul>`:""}</div>`;
  }
  if(tela==="chk"&&!v.fim&&!tot(v).f)$("m").querySelector(".in").insertAdjacentHTML("beforeend",'<button class="lk" data-exc>Excluir esta vistoria</button>');
 }
-/* assinatura em traços 0..1, altura = 0,3 da largura */
-const HS=.3;
-function pinta(){const c=$("sig");if(!c)return;const w=c.clientWidth,d=window.devicePixelRatio||1;c.style.height=w*HS+"px";c.width=w*d;c.height=w*HS*d;const x=c.getContext("2d");x.scale(d,d);x.lineWidth=2.4;x.lineCap=x.lineJoin="round";x.strokeStyle="#14233a";
- cur.sig.forEach(s=>{x.beginPath();s.forEach((p,i)=>i?x.lineTo(p[0]*w,p[1]*w):x.moveTo(p[0]*w,p[1]*w));if(s.length===1)x.lineTo(s[0][0]*w+.1,s[0][1]*w);x.stroke()})}
-function armaSig(){const c=$("sig");let at=null;pinta();
- const pt=e=>{const r=c.getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.width).toFixed(4)]};
- c.onpointerdown=e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(x){}at=[pt(e)];cur.sig.push(at);pinta()};
- c.onpointermove=e=>{if(at){at.push(pt(e));pinta()}};c.onpointerup=c.onpointercancel=()=>{if(at){at=null;salva()}}}
-window.addEventListener("resize",()=>{if(tela==="rev")pinta()});
-
 /* os dados vão também dentro do PDF (palavras-chave) para a Prancheta importar */
-function dados(v){const j=JSON.stringify({v:1,id:v.id,predio:"bali",apto:v.apto,tipo:v.tipo,prop:v.prop,resp:v.resp,data:br(v.data),obs:v.obs,pend:pends(v).map(p=>({prof:p.prof,local:p.local,servico:p.txt}))});
+function dados(v){const j=JSON.stringify({v:1,fase:"previa",id:v.id,predio:"bali",apto:v.apto,tipo:v.tipo,resp:v.resp,data:br(v.data),obs:v.obs,pend:pends(v).map(p=>({prof:p.prof,local:p.local,servico:p.txt}))});
  return"VIST1:"+btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"")}
 function pdf(v){
  const d=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),X=18,W=174,B=280;let y=20;
- d.setProperties({title:"Vistoria Bali Residence - Apto "+v.apto,keywords:dados(v)});
+ d.setProperties({title:"Vistoria prévia Bali Residence - Apto "+v.apto,keywords:dados(v)});
  const pula=h=>{if(y+h>B){d.addPage();y=20}};
  const tx=(t,o)=>{o=o||{};d.setFont("helvetica",o.b?"bold":"normal");d.setFontSize(o.s||11);const ls=d.splitTextToSize(t,o.w||W),h=(o.s||11)*.45;ls.forEach(l=>{pula(h);d.text(l,o.c?105:(o.x||X),y,o.c?{align:"center"}:{});y+=h});y+=o.g==null?1.5:o.g};
- tx("TERMO DE ENTREGA E VISTORIA DE IMÓVEL",{b:1,s:14,c:1});tx("BALI RESIDENCE – "+(v.tipo==="1 quarto"?"01 quarto":"02 quartos"),{b:1,s:12,c:1,g:5});
- [["Apartamento",v.apto],["Proprietário",v.prop||"________________________________"],["Responsável pela vistoria",v.resp],["Data da vistoria",br(v.data)]].forEach(r=>tx(r[0]+": "+r[1]));
- y+=1;tx("Legenda: X = conferido sem pendência; P = com pendência; em branco = não marcado.",{s:9,g:3});
+ tx("RELATÓRIO DE VISTORIA PRÉVIA",{b:1,s:14,c:1});tx("BALI RESIDENCE – "+(v.tipo==="1 quarto"?"01 quarto":"02 quartos"),{b:1,s:12,c:1,g:5});
+ [["Apartamento",v.apto],["Responsável pela vistoria",v.resp],["Data da vistoria",br(v.data)]].forEach(r=>tx(r[0]+": "+r[1]));
+ tx("Conferência interna, feita antes da vistoria final com o proprietário.");y+=1;tx("Legenda: X = conferido sem pendência; P = com pendência; em branco = não marcado.",{s:9,g:3});
  comodos(v).forEach((cm,c)=>{pula(18);y+=2;tx(cm[0],{b:1,s:12,g:2});
   const ln=(m,t)=>{d.setFontSize(10.5);const ls=d.splitTextToSize(t,W-9);pula(ls.length*4.8+1);d.setLineWidth(.25);d.rect(X+1,y-3.2,3.8,3.8);if(m){d.setFont("helvetica","bold");d.setFontSize(9);d.text(m,X+2.9,y-.2,{align:"center"})}tx(t,{s:10.5,x:X+8,w:W-9,g:1})};
   cm[1].forEach((nm,i)=>{const r=reg(v,c,i);ln(r.s==="o"?"X":r.s==="p"?"P":"",nm+(r.s==="p"?": "+(r.t||"").trim():""))});
@@ -159,13 +149,8 @@ function pdf(v){
  const ps=pends(v);pula(16);y+=3;tx("Pendências ("+ps.length+")",{b:1,s:12,g:2});
  if(!ps.length)tx("Nenhuma pendência anotada.");ps.forEach((p,i)=>tx((i+1)+". "+p.local+": "+p.txt,{g:1}));
  if(v.obs){y+=2;tx("Observações: "+v.obs)}
- y+=4;TERMO(br(v.data)).forEach(p=>tx(p,{g:2.5}));
- pula(48);y+=3;tx("Ipatinga, "+br(v.data));
- const sw=80,sx=105-sw/2,sy=y;d.setDrawColor(20,35,58);d.setLineWidth(.5);d.setLineCap("round");
- v.sig.forEach(s=>{for(let i=1;i<s.length;i++)d.line(sx+s[i-1][0]*sw,sy+s[i-1][1]*sw,sx+s[i][0]*sw,sy+s[i][1]*sw)});
- y=sy+sw*HS+2;d.setDrawColor(0);d.setLineWidth(.25);d.line(60,y,150,y);y+=5;tx(v.prop||"Assinatura",{c:1,g:0});tx("Assinatura do proprietário",{c:1,s:9});
  const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont("helvetica","normal");d.setFontSize(8);d.text("Apto "+v.apto+" – página "+i+" de "+n,105,290,{align:"center"})}
- return new File([d.output("blob")],"Vistoria Bali "+v.apto+" "+br(v.data).replace(/\//g,"-")+".pdf",{type:"application/pdf"})}
+ return new File([d.output("blob")],"Vistoria previa Bali "+v.apto+" "+br(v.data).replace(/\//g,"-")+".pdf",{type:"application/pdf"})}
 function baixa(f){const a=document.createElement("a"),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast("PDF salvo nos downloads")}
 const enviado=()=>{cur.env=true;salva()};
 async function envia(so){let f;try{f=pdf(cur)}catch(e){toast("Não consegui gerar o PDF. Feche e abra o app.");return}
@@ -175,13 +160,15 @@ let arm=0;const confirma=(b,t)=>{if(arm===b)return true;arm=b;const o=b.textCont
 document.addEventListener("click",e=>{
  const q=s=>e.target.closest(s);let b;
  if(q("#ini")){cur=null;vai("home")}
- else if(q("[data-nova]")){let r="";try{r=localStorage.getItem("vistoria-resp")||""}catch(x){}nova={apto:"",tipo:"",data:hoje(),prop:"",resp:r};vai("nova")}
+ else if(b=q("[data-n]")){const n=b.dataset.n,x=L.find(y=>y.apto===n);
+  if(x){cur=x;com=0;vai(x.fim?"ok":"chk")}
+  else if(FINAL.indexOf(n)>=0)toast("O "+n+" já passou pela vistoria com o cliente");
+  else{let r="";try{r=localStorage.getItem("vistoria-resp")||""}catch(z){}nova={apto:n,tipo:"",data:hoje(),resp:r};vai("nova")}}
  else if(b=q("[data-tp]")){nova.tipo=b.dataset.tp;document.querySelectorAll("[data-tp]").forEach(x=>x.setAttribute("aria-pressed",x===b))}
- else if(b=q("[data-comecar]")){const n=nova;n.apto=$("n-ap").value;n.data=$("n-dt").value;n.prop=$("n-pr").value.trim();n.resp=$("n-rs").value.trim();
-  if(!n.apto||!n.tipo||!n.data||!n.resp){toast("Preencha apartamento, tipo, data e responsável");return}
-  if(L.some(x=>x.apto===n.apto)&&!confirma(b,"O "+n.apto+" já tem vistoria aqui. Começar outra?"))return;
+ else if(b=q("[data-comecar]")){const n=nova;n.data=$("n-dt").value;n.resp=$("n-rs").value.trim();
+  if(!n.tipo||!n.data||!n.resp){toast("Preencha tipo, data e responsável");return}
   try{localStorage.setItem("vistoria-resp",n.resp)}catch(x){}
-  cur=Object.assign({id:"v"+n.apto+"-"+Date.now().toString(36),itens:{},extras:{},obs:"",sig:[],fim:null},n);L.unshift(cur);salva();com=0;vai("chk");if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
+  cur=Object.assign({id:"v"+n.apto+"-"+Date.now().toString(36),itens:{},extras:{},obs:"",fim:null},n);L.unshift(cur);salva();com=0;vai("chk");if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
  else if(b=q("[data-ab]")){cur=L.find(x=>x.id===b.dataset.ab);com=0;vai(cur.fim?"ok":"chk")}
  else if(b=q("[data-c]")){com=+b.dataset.c;vai("chk")}
  else if(q("[data-rev]"))vai("rev");
@@ -190,10 +177,9 @@ document.addEventListener("click",e=>{
  else if(q("[data-xa]")){(cur.extras[com]=cur.extras[com]||[]).push({t:"",p:"pintura"});salva();render();const x=document.querySelectorAll("[data-xt]");x[x.length-1].focus()}
  else if(b=q("[data-xd]")){cur.extras[com].splice(+b.dataset.xd,1);salva();render()}
  else if(b=q("[data-exc]")){if(confirma(b,"Toque de novo para excluir")){L=L.filter(x=>x!==cur);cur=null;salva();vai("home")}}
- else if(q("[data-limpa]")){cur.sig=[];salva();pinta()}
  else if(b=q("[data-fim]")){const f=pends(cur).find(p=>!p.txt);
   if(f){com=f.c;vai("chk");toast("Descreva a pendência para continuar");const t=document.querySelector(f.k==null?`[data-t="${f.i}"]`:`[data-xt="${f.k}"]`);t.classList.add("falta");t.focus();return}
-  const k=tot(cur),m=[!cur.sig.length?"sem assinatura":"",k.f<k.n?"com itens em branco":""].filter(Boolean).join(" e ");
+  const k=tot(cur),m=k.f<k.n?"com itens em branco":"";
   if(!confirma(b,m?"Concluir "+m+"?":"Confirmar? Depois não dá para alterar"))return;
   cur.fim=new Date().toISOString();if(salva())vai("ok");else cur.fim=null}
  else if(q("[data-pdf]"))envia();else if(q("[data-baixa]"))envia(true);

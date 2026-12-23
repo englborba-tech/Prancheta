@@ -208,7 +208,7 @@ async function importar(){
   for(const [col,itens] of grupos){
     const snap=await db.collection(col).get();const ex={};snap.docs.forEach(d=>ex[d.id]=d.data());
     for(const it of itens){const {id,...v}=it;const cur=ex[id];const rev=v.rev||1;
-      if(cur&&(cur.rev||1)>=rev)continue;
+      if(cur&&(cur.rev==null?1:cur.rev)>=rev)continue;
       if(cur){delete v.feito;delete v.feitoEm}else if(col===C.pend){v.feito=v.feito||false}
       batch.set(db.collection(col).doc(id),v,{merge:true});n++;tot++;
       if(n>=400){await batch.commit();batch=db.batch();n=0}}

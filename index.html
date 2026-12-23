@@ -91,6 +91,7 @@ label.sw{display:flex;gap:8px;align-items:center;min-height:40px;cursor:pointer}
 .ap small{font:600 11px Inter,sans-serif;opacity:.85}
 .ap.ok{background:var(--ok);color:var(--okInk);box-shadow:none}
 .ap.pend{background:var(--org);color:#fff;box-shadow:none}
+.ap.prev{display:flex;width:auto;background:var(--orgSoft);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--org)}
 .flsum{font-size:14px;color:var(--mute);margin-top:12px}
 .sheet{position:fixed;inset:0;background:rgba(8,12,18,.55);display:none;align-items:flex-end;justify-content:center;z-index:9;backdrop-filter:blur(2px)}
 .sheet.on{display:flex}
@@ -133,7 +134,7 @@ label.sw{display:flex;gap:8px;align-items:center;min-height:40px;cursor:pointer}
   <div class="lane" id="lane"></div>
 </section>
 <section id="v-predio" hidden>
-  <div class="legend"><span><i style="background:var(--org)"></i>Com pendência</span><span><i style="background:var(--ok)"></i>Sem pendência</span><span><i style="background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--mute)"></i>Sem vistoria</span></div>
+  <div class="legend"><span><i style="background:var(--org)"></i>Com pendência</span><span><i style="background:var(--ok)"></i>Sem pendência</span><span><i style="background:var(--orgSoft);box-shadow:inset 0 0 0 1.5px var(--org)"></i>Só vistoria prévia</span><span><i style="background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--mute)"></i>Sem vistoria</span></div>
   <div class="bld" id="bld"></div>
   <div id="flsum"></div>
   <div class="row" style="justify-content:flex-start"><button class="btn alt" id="impBtn">Importar vistoria (PDF)</button><input type="file" id="impPdf" accept="application/pdf,.pdf" hidden></div>
@@ -154,7 +155,7 @@ const byApto=(a,b)=>(+a.apto)-(+b.apto)||(a.ordem||0)-(b.ordem||0);
 const openOf=n=>S.pend.filter(p=>p.apto===n&&!p.feito);
 const ofProf=(k,all)=>S.pend.filter(p=>p.prof===k&&(all||!p.feito)).sort(byApto);
 const floors=()=>Math.max(S.cfg.andares||0,...Object.values(S.aptos).map(a=>+a.andar||0));
-const status=n=>{const a=S.aptos[n];if(!a||!a.vistoriado)return"none";return openOf(n).length?"pend":"ok"};
+const status=n=>{const a=S.aptos[n];if(a&&!a.vistoriado&&a.previa)return"prev";if(!a||!a.vistoriado)return"none";return openOf(n).length?"pend":"ok"};
 const hoje=()=>new Date().toLocaleDateString("pt-BR");
 
 function renderStats(){
@@ -178,10 +179,10 @@ function renderPredio(){
   if(!S.pid){$("bld").innerHTML=`<div class="empty">Nenhum prédio cadastrado ainda.</div>`;$("flsum").innerHTML="";return}
   const F=floors(),P=S.cfg.porAndar||5;let h="",sum=[];
   for(let f=F;f>=1;f--){h+=`<div class="fl"><span>${f}º</span>`;const falta=[];
-    for(let i=1;i<=P;i++){const n=String(f*100+i),st=status(n),o=openOf(n).length;if(st==="none")falta.push(n);
-      h+=`<button class="ap ${st}" data-n="${n}">${n}<small>${st==="pend"?o+" pend.":st==="ok"?"ok":"—"}</small></button>`}
+    for(let i=1;i<=P;i++){const n=String(f*100+i),st=status(n),o=openOf(n).length;if(st==="none"||st==="prev")falta.push(n);
+      h+=`<button class="ap ${st}" data-n="${n}">${n}<small>${st==="prev"?(o?"prévia · "+o:"prévia ok"):st==="pend"?o+" pend.":st==="ok"?"ok":"—"}</small></button>`}
     h+="</div>";if(falta.length&&falta.length<P)sum.push(`${f}º: faltam ${falta.join(", ")}`)}
-  $("bld").innerHTML=h;$("flsum").innerHTML=sum.length?`<p class="flsum">Vistoria incompleta — ${esc(sum.join(" · "))}</p>`:"";
+  $("bld").innerHTML=h;$("flsum").innerHTML=sum.length?`<p class="flsum">Falta a vistoria final — ${esc(sum.join(" · "))}</p>`:"";
 }
 const pOf=d=>d.predio||"bali";
 function derive(){
@@ -263,8 +264,9 @@ function openForm(p,aptoNovo){
 function openApto(n){
   const a=S.aptos[n],ps=S.pend.filter(p=>p.apto===n).sort(byApto);
   let h=`<h2>Apto ${esc(n)}</h2>`;
-  if(!a||!a.vistoriado)h+=`<div class="empty">Vistoria ainda não feita.</div>`;
-  else h+=`<dl class="meta"><dt>Proprietário</dt><dd>${esc(a.proprietario||"—")}</dd><dt>Vistoria</dt><dd>${esc(a.data||"—")}</dd><dt>Tipo</dt><dd>${esc(a.tipo||"—")}</dd>${a.senha?`<dt>Senha</dt><dd><span class="pw">${esc(a.senha)}</span></dd>`:""}${a.obs?`<dt>Obs.</dt><dd>${esc(a.obs)}</dd>`:""}</dl>`+(ps.length?ps.map(p=>noteHTML({...p,local:(PN[p.prof]||"")+(p.local?" · "+p.local:"")})).join(""):`<div class="empty">Entregue sem pendências.</div>`);
+  const pv=a&&a.previa?`${esc(a.previa.data)} · ${esc(a.previa.resp)}`:"",lista=()=>ps.map(p=>noteHTML({...p,local:(PN[p.prof]||"")+(p.local?" · "+p.local:"")})).join("");
+  if(!a||!a.vistoriado)h+=pv?`<dl class="meta"><dt>Vistoria prévia</dt><dd>${pv}</dd><dt>Vistoria final</dt><dd>Ainda não feita</dd><dt>Tipo</dt><dd>${esc(a.tipo||"—")}</dd>${a.senha?`<dt>Senha</dt><dd><span class="pw">${esc(a.senha)}</span></dd>`:""}${a.previa.obs?`<dt>Obs.</dt><dd>${esc(a.previa.obs)}</dd>`:""}</dl>`+(ps.length?lista():`<div class="empty">Prévia sem pendências.</div>`):`<div class="empty">Vistoria ainda não feita.</div>`+lista();
+  else h+=`<dl class="meta"><dt>Proprietário</dt><dd>${esc(a.proprietario||"—")}</dd><dt>Vistoria</dt><dd>${esc(a.data||"—")}</dd>${pv?`<dt>Prévia</dt><dd>${pv}</dd>`:""}<dt>Tipo</dt><dd>${esc(a.tipo||"—")}</dd>${a.senha?`<dt>Senha</dt><dd><span class="pw">${esc(a.senha)}</span></dd>`:""}${a.obs?`<dt>Obs.</dt><dd>${esc(a.obs)}</dd>`:""}</dl>`+(ps.length?ps.map(p=>noteHTML({...p,local:(PN[p.prof]||"")+(p.local?" · "+p.local:"")})).join(""):`<div class="empty">Entregue sem pendências.</div>`);
   openSheet(h+`<div class="row"><button class="btn ghost" data-close>Fechar</button>${S.ro||!a?"":`<button class="btn ghost" data-senha="${esc(n)}">Senha</button>`}${S.ro?"":`<button class="btn alt" data-addap="${esc(n)}">+ Pendência</button>`}</div>`,{t:"apto",n});
 }
 function openSenha(n){const a=S.aptos[n];if(!a)return;
@@ -278,15 +280,15 @@ $("impBtn").onclick=()=>$("impPdf").click();
 $("impPdf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||!S.db)return;let v;
   try{const m=new TextDecoder("latin1").decode(await f.arrayBuffer()).match(/VIST1:([A-Za-z0-9_-]+)/);
     v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
-    if(!/^\d{3,4}$/.test(v.apto)||!/^[\w-]+$/.test(v.id)||!/^[\w-]+$/.test(v.predio)||!Array.isArray(v.pend))throw 0}
+    if(!/^\d{3,4}$/.test(v.apto)||!/^[\w-]+$/.test(v.id)||!/^[\w-]+$/.test(v.predio)||v.fase!=="previa"||!Array.isArray(v.pend))throw 0}
   catch(err){toast("Este PDF não foi gerado pelo app de vistoria");return}
   const ps=v.pend.map((p,i)=>({id:v.id+"-"+(i+1),predio:v.predio,apto:v.apto,ordem:i+1,prof:PN[p.prof]?p.prof:"pedreiro",local:String(p.local||""),servico:String(p.servico||"")}));
   const old=S.aptosAll.find(a=>pOf(a)===v.predio&&String(a.num)===v.apto),novas=ps.filter(p=>!S.pendAll.some(x=>x.id===p.id));
-  openSheet(`<h2>Importar apto ${esc(v.apto)}</h2><dl class="meta"><dt>Proprietário</dt><dd>${esc(v.prop||"—")}</dd><dt>Vistoria</dt><dd>${esc(v.data)} · ${esc(v.resp)}</dd></dl>${old&&old.vistoriado&&!old.excluida?`<p class="hint">Este apto já tem vistoria na Prancheta. Os dados serão atualizados e as pendências antigas continuam.</p>`:""}${ps.length?ps.map(p=>`<div class="note"><div class="tx"><small>${PN[p.prof]} · ${esc(p.local)}</small><span>${esc(p.servico)}</span></div></div>`).join(""):`<div class="empty">Sem pendências.</div>`}<div class="row"><button class="btn ghost" data-close>Cancelar</button><button class="btn alt" id="impOk">${novas.length||!ps.length?"Importar":"Já importado: atualizar dados"}</button></div>`,{t:"imp"});
-  $("impOk").onclick=async()=>{const b=S.db.batch(),d={predio:v.predio,num:v.apto,andar:Math.floor(+v.apto/100),vistoriado:true,excluida:false,data:String(v.data||""),tipo:String(v.tipo||"")};
-    if(v.prop)d.proprietario=String(v.prop);if(v.obs)d.obs=String(v.obs);
+  openSheet(`<h2>Importar apto ${esc(v.apto)}</h2><dl class="meta"><dt>Vistoria prévia</dt><dd>${esc(v.data)} · ${esc(v.resp)}</dd></dl>${old&&old.vistoriado&&!old.excluida?`<p class="hint">Este apto já passou pela vistoria final. As pendências da prévia serão somadas às que já existem.</p>`:""}${ps.length?ps.map(p=>`<div class="note"><div class="tx"><small>${PN[p.prof]} · ${esc(p.local)}</small><span>${esc(p.servico)}</span></div></div>`).join(""):`<div class="empty">Sem pendências.</div>`}<div class="row"><button class="btn ghost" data-close>Cancelar</button><button class="btn alt" id="impOk">${novas.length||!ps.length?"Importar":"Já importado: atualizar dados"}</button></div>`,{t:"imp"});
+  $("impOk").onclick=async()=>{const b=S.db.batch(),d={predio:v.predio,num:v.apto,andar:Math.floor(+v.apto/100),tipo:String(v.tipo||""),previa:{data:String(v.data||""),resp:String(v.resp||""),obs:String(v.obs||"")}};
+    if(!old||old.excluida){d.vistoriado=false;d.excluida=false;d.proprietario="";d.data="";d.senha="";if(!old)d.rev=0}
     b.set(S.db.collection(C.apto).doc(old?old.id:v.predio+"-"+v.apto),d,{merge:true});
-    novas.forEach(({id,...p})=>b.set(S.db.collection(C.pend).doc(id),{...p,feito:false},{merge:true}));
+    novas.forEach(({id,...p})=>b.set(S.db.collection(C.pend).doc(id),{...p,fase:"previa",feito:false},{merge:true}));
     try{await b.commit();closeSheet();toast("Apto "+v.apto+" importado")}catch(err){toast("Não importou, tente de novo")}}};
 
 /* eventos */
@@ -331,7 +333,7 @@ async function importar(){
   for(const [col,itens] of grupos){
     const snap=await db.collection(col).get();const ex={};snap.docs.forEach(d=>ex[d.id]=d.data());
     for(const it of itens){const {id,...v}=it;const cur=ex[id];const rev=v.rev||1;
-      if(cur&&(cur.rev||1)>=rev)continue;
+      if(cur&&(cur.rev==null?1:cur.rev)>=rev)continue;
       if(cur){delete v.feito;delete v.feitoEm}else if(col===C.pend){v.feito=v.feito||false}
       batch.set(db.collection(col).doc(id),v,{merge:true});n++;tot++;
       if(n>=400){await batch.commit();batch=db.batch();n=0}}
